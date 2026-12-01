@@ -26,6 +26,7 @@ The contents of this repository are licensed as follows.
 
 4. 라이선스에 포함되지 않는 것 (Not covered)
    - 기관 이름과 로고 (코드포코리아, 하자센터, 정보통신산업진흥원, 오픈업 센터 등)
+     (assets/logos/, runs/*/slides/assets/logo-*.png 포함)
    - 참가자 사진, 참가자 이름
    - 참가자 결과물: runs/*/results/ 의 코드, PDF, 화면 캡처
      각 만든 사람에게 권리가 있습니다. 공개는 워크숍에서 만든 사람의 동의를 받았습니다.

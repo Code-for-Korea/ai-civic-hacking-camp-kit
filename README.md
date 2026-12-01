@@ -81,6 +81,13 @@
 - **참고:** 찾기 활동의 흐름(짝궁을 인터뷰하며 시작하기)은 Stanford d.school의 [Gift-Giving Project](https://dschool.stanford.edu/tools/the-gift-giving-project)를 참고했어요. 이 키트의 문장과 그림은 새로 쓰고 그린 것입니다.
 - **함께 보면 좋은 자료:** g0v의 [Civic Tech Project & Community Handbook](https://g0v.hackmd.io/@jothon/ctpbook_en)
 
+<p>
+<img src="assets/logos/codeforkorea.png" alt="코드포코리아" height="56">&nbsp;&nbsp;
+<img src="assets/logos/haja.png" alt="하자센터" height="56">&nbsp;&nbsp;
+<img src="assets/logos/nipa.png" alt="정보통신산업진흥원(NIPA)" height="56">&nbsp;&nbsp;
+<img src="assets/logos/openup.png" alt="오픈업 센터" height="56">
+</p>
+
 ## 함께 고치기
 
 다른 곳에서 열어 보셨다면 [CONTRIBUTING.md](CONTRIBUTING.md)를 보고 회차 기록이나 고친 점을 보내 주세요. 질문은 이슈로 남겨 주시면 돼요.
