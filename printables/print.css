@@ -1,0 +1,48 @@
+/* AI 시빅해킹 캠프 — 인쇄물 공통 스타일 (A4) */
+:root {
+  --ink: #16181D; --muted: #5A606B; --accent: #C5342A; --line: #B9B6AE; --card: #EFEDE7;
+  --font: 'Pretendard Variable', 'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+}
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #DDD9D0; color: var(--ink); font-family: var(--font); word-break: keep-all; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* 화면에서만 보이는 안내 */
+.howto { max-width: 210mm; margin: 12mm auto 0; padding: 4mm 6mm; background: #FFF8E6; border-radius: 3mm; font-size: 11pt; line-height: 1.5; }
+.howto b { color: var(--accent); }
+
+/* 종이 한 장 */
+.page { width: 210mm; height: 297mm; margin: 8mm auto; background: #fff; overflow: hidden; break-after: page; }
+.page.landscape { width: 297mm; height: 210mm; }
+
+/* 자르는 카드 배치 */
+.cut { display: grid; width: 100%; height: 100%; }
+.cut.c2x2 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.cut.c1x2 { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+.cut > .card { border: 0.3mm dashed var(--line); padding: 10mm 11mm; display: flex; flex-direction: column; overflow: hidden; }
+
+/* 글자 */
+.tag { font-size: 10pt; font-weight: 700; color: var(--accent); margin: 0 0 3mm; }
+.h { font-size: 18pt; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; margin: 0 0 5mm; }
+.p { font-size: 11pt; line-height: 1.55; margin: 0 0 3mm; }
+.small { font-size: 9pt; color: var(--muted); line-height: 1.5; margin: 0; }
+.foot { margin-top: auto; padding-top: 3mm; }
+
+/* 빈칸 */
+.fill { display: flex; align-items: flex-end; gap: 2mm; font-size: 15pt; font-weight: 700; margin: 0 0 6mm; }
+.fill .blank { flex: 1; border-bottom: 0.5mm solid var(--ink); height: 11mm; }
+.lines { flex: 1; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 8.5mm, var(--line) 8.5mm, var(--line) 8.8mm); min-height: 18mm; }
+.box { border: 0.4mm solid var(--ink); border-radius: 2mm; padding: 3mm 4mm; display: flex; flex-direction: column; }
+.box .label { font-size: 10pt; font-weight: 700; margin: 0 0 1mm; }
+.box .eg { font-size: 9pt; color: var(--muted); margin: 0 0 2mm; }
+.stack { display: flex; flex-direction: column; gap: 4mm; flex: 1; }
+.stack > .box { flex: 1; }
+ol.q { margin: 0; padding-left: 6mm; font-size: 12pt; font-weight: 700; line-height: 1.4; }
+ul.rules { margin: 0; padding-left: 5mm; font-size: 10pt; line-height: 1.6; }
+.check { font-size: 11pt; font-weight: 700; }
+
+@media print {
+  html, body { background: none; }
+  .howto { display: none; }
+  .page { margin: 0; }
+}

@@ -1,0 +1,128 @@
+/* 미니멀 화이트 v2
+   규칙: 틀은 4가지(반반 사진 / 사진+항목 / 같은 모양 카드 / 빨간 한 문장),
+   빨강은 작은 제목에만, 글자 크기는 120 / 88 / 44 / 28 네 단계,
+   모서리는 16px 하나, 선은 2px 하나. */
+section {
+  --bg: #FAFAF7;
+  --card: #EFEDE7;
+  --ink: #16181D;
+  --muted: #5A606B;
+  --accent: #C5342A;
+  --on-accent: #FAFAF7;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', Arial, sans-serif;
+  font-size: 28px;
+  padding: 128px;
+}
+
+/* 글자 */
+.eyebrow { font-size: 28px; font-weight: 700; color: var(--accent); margin: 0 0 24px 0; }
+.title { font-size: 88px; font-weight: 800; line-height: 1.12; letter-spacing: -2px; margin: 0; }
+.title-row { display: flex; align-items: flex-end; gap: 32px; }
+.title-sub { font-size: 44px; font-weight: 700; letter-spacing: -1px; color: var(--muted); margin: 0 0 14px 0; }
+.statement { font-size: 44px; font-weight: 700; line-height: 1.38; letter-spacing: -1px; margin: 48px 0 0 0; }
+.label { font-size: 28px; font-weight: 600; color: var(--muted); margin: 0; }
+.value { font-size: 44px; font-weight: 700; line-height: 1.28; letter-spacing: -1px; margin: 8px 0 0 0; }
+
+/* 항목: 선 하나 + 라벨 + 값 */
+.item { border-top: 2px solid var(--ink); padding-top: 20px; }
+.items { display: flex; flex-direction: column; gap: 36px; }
+.items-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.items-row2 { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
+
+/* 등장 */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.rise { animation: rise 480ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 90ms + 120ms); }
+
+/* 틀 ① 반반: 오른쪽 절반 사진 */
+section.split { padding: 0; }
+.split-photo { position: absolute; left: 960px; top: 0; width: 960px; height: 1080px; object-fit: cover; }
+.split-side { position: absolute; left: 128px; top: 128px; width: 704px; height: 824px; display: flex; flex-direction: column; }
+.split-foot { margin-top: auto; }
+.cover-title { font-size: 120px; font-weight: 800; line-height: 1.1; letter-spacing: -4px; margin: 0; }
+.cover-foot { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+/* 표지: ‘○○’ 자리에 단어가 위에서 떨어져 바뀜 (정지 화면·PDF에서는 ○○) */
+.cover-line { display: flex; align-items: flex-start; }
+.slot { position: relative; width: 216px; height: 136px; overflow: hidden; }
+.swap { position: absolute; left: 0; top: 0; width: 216px; text-align: center; font-size: 120px; font-weight: 800; line-height: 1.1; letter-spacing: -4px; color: var(--accent); margin: 0; opacity: 0; animation: swap 14s ease-in-out infinite both; animation-delay: calc(var(--n, 0) * 1.4s); }
+.swap-first { opacity: 1; }
+@keyframes swap {
+  0% { opacity: 0; transform: translateY(-64px); }
+  2.5% { opacity: 1; transform: translateY(0); }
+  9.5% { opacity: 1; transform: translateY(0); }
+  12% { opacity: 0; transform: translateY(64px); }
+  100% { opacity: 0; transform: translateY(64px); }
+}
+.cover-rest { font-size: 120px; font-weight: 800; line-height: 1.1; letter-spacing: -4px; margin: 0 0 0 4px; }
+.cover-date { font-size: 44px; font-weight: 700; letter-spacing: -1px; color: var(--muted); margin: 40px 0 0 0; }
+
+/* 로고 */
+.logos { display: flex; align-items: center; gap: 56px; margin: 24px 0 0 0; }
+.logo-cfk { width: 312px; height: 80px; object-fit: contain; }
+.logo-haja { width: 270px; height: 80px; object-fit: contain; }
+.logo-nipa { width: 127px; height: 80px; object-fit: contain; }
+.logo-openup { width: 266px; height: 72px; object-fit: contain; }
+
+/* 틀 ②③ 공통: 제목 아래 같은 높이에서 시작해 아래 여백까지 채움 */
+section.content { display: flex; flex-direction: column; }
+
+/* 틀 ② 사진 + 항목 */
+.photo-body { flex: 1; margin-top: 56px; display: flex; gap: 64px; }
+.frame { width: 1040px; height: 608px; object-fit: cover; border-radius: 16px; }
+.side-items { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.credit { font-size: 24px; color: var(--muted); margin: 0; }
+
+/* 틀 ③ 같은 모양 카드 */
+.grid { flex: 1; margin-top: 56px; display: grid; gap: 24px; }
+.g2x2 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.g3x2 { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.card { background: var(--card); border-radius: 16px; padding: 36px 40px 40px; display: flex; flex-direction: column; }
+.wide { grid-column: 1 / 4; }
+.card-main { font-size: 44px; font-weight: 700; line-height: 1.28; letter-spacing: -1px; margin: auto 0 0 0; }
+
+/* 틀 ③-2 상자 없이 선으로 나눈 단: 항목이 한 줄뿐인 슬라이드 */
+.cols { margin-top: 56px; display: grid; gap: 48px; }
+.cols3 { grid-template-columns: 1fr 1fr 1fr; }
+.cols4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.cols5 { grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 40px; }
+.col-sub { font-size: 28px; font-weight: 500; line-height: 1.45; color: var(--muted); margin: 20px 0 0 0; }
+.col { border-top: 2px solid var(--ink); padding-top: 20px; }
+.col-main { font-size: 44px; font-weight: 700; line-height: 1.28; letter-spacing: -1px; margin: 24px 0 0 0; }
+.col-logos { margin: 28px 0 0 0; display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
+
+/* 세 가치가 맞닿는 곳 (벤다이어그램) */
+.venn { position: absolute; left: 880px; top: 128px; width: 912px; height: 824px; }
+.venn-svg { position: absolute; left: 0; top: 0; width: 912px; height: 824px; }
+.venn-label { position: absolute; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.venn-logos { display: flex; align-items: center; gap: 14px; }
+.venn-value { font-size: 28px; font-weight: 700; line-height: 1.3; margin: 0; }
+.venn-core { position: absolute; width: 200px; text-align: center; font-size: 28px; font-weight: 800; line-height: 1.3; color: var(--accent); margin: 0; }
+.vlogo-cfk { width: 172px; height: 44px; object-fit: contain; }
+.vlogo-haja { width: 149px; height: 44px; object-fit: contain; }
+.vlogo-nipa { width: 70px; height: 44px; object-fit: contain; }
+.vlogo-openup { width: 148px; height: 40px; object-fit: contain; }
+
+/* 하자센터 소개 (하자 공식 소개물 첫 페이지 구성 참고) */
+.hz-eyebrow { position: absolute; left: 128px; top: 128px; width: 600px; font-size: 28px; font-weight: 700; color: var(--accent); margin: 0; }
+.hz-title { position: absolute; left: 128px; top: 180px; width: 600px; font-size: 160px; font-weight: 800; line-height: 1.1; letter-spacing: -6px; margin: 0; }
+.hz-q { color: var(--accent); }
+.hz-text { position: absolute; left: 1120px; top: 128px; width: 672px; font-size: 28px; line-height: 1.5; margin: 0; }
+.hz-photo { position: absolute; left: 600px; top: 360px; width: 811px; height: 720px; object-fit: cover; }
+.hz-key { position: absolute; left: 136px; width: 408px; text-align: right; font-size: 44px; font-weight: 600; letter-spacing: -1px; line-height: 1.3; margin: 0; }
+.hz-link { position: absolute; left: 556px; width: 44px; height: 9px; background: var(--ink); }
+.hz-logo { position: absolute; left: 1448px; top: 729px; width: 440px; height: 131px; object-fit: contain; }
+.hz-credit { position: absolute; left: 128px; top: 924px; width: 440px; font-size: 24px; color: var(--muted); margin: 0; }
+
+/* 틀 ④ 파트 간지: 베이지 바탕 + 연한 빨강 큰 번호, 위에 배우기·찾기·만들기 진행 막대 */
+section.part { background: var(--card); }
+.ghost { position: absolute; right: 128px; bottom: 128px; width: 880px; text-align: right; font-size: 400px; font-weight: 800; line-height: 1; letter-spacing: -16px; color: #EBCFC9; margin: 0; }
+.track { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.seg { border-top: 8px solid #D3CEC4; padding-top: 20px; }
+.seg-on { border-top: 8px solid var(--accent); padding-top: 20px; }
+.seg-label { font-size: 28px; font-weight: 700; color: #77746D; margin: 0; }
+.seg-label-on { font-size: 28px; font-weight: 700; color: var(--ink); margin: 0; }
+.part-body { margin: auto 0 0 0; }
+.big { font-size: 120px; font-weight: 800; line-height: 1.1; letter-spacing: -4px; margin: 0; }
+.part-by { font-size: 28px; font-weight: 600; color: var(--muted); margin: 40px 0 0 0; }

@@ -1,0 +1,14 @@
+{
+  "name": "ai-civic-hacking-camp-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI 시빅해킹 캠프 키트 — 청소년·청년 3시간 워크숍 진행 자료",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-pdf.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

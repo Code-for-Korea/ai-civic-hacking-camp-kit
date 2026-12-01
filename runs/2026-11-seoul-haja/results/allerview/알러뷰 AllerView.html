@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>알러뷰 AllerView</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F3EE;--surface:#FFFFFF;--soft:#F1EDE6;--ink:#1F1D1A;--muted:#8A847C;--line:#ECE6DD;
+--green:#2BA45C;--green-ink:#FFFFFF;--green-bg:#E5F4EA;--amber:#E8950F;--amber-bg:#FFF2D9;--red:#E5484D;--red-bg:#FDE7E7;
+--dark:#2B2723;--dark-ink:#FFFFFF;--accent:#F4B63F;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#151311;--surface:#211E1B;--soft:#2A2622;--ink:#F2EEE8;--muted:#A39C92;--line:#36312C;
+--green:#3FC273;--green-ink:#0E1A12;--green-bg:#17301F;--amber:#F5B03E;--amber-bg:#3A2C12;--red:#FF6B6F;--red-bg:#3E1C1D;--dark:#0D0C0B;--dark-ink:#F2EEE8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151311;--surface:#211E1B;--soft:#2A2622;--ink:#F2EEE8;--muted:#A39C92;--line:#36312C;
+--green:#3FC273;--green-ink:#0E1A12;--green-bg:#17301F;--amber:#F5B03E;--amber-bg:#3A2C12;--red:#FF6B6F;--red-bg:#3E1C1D;--dark:#0D0C0B;--dark-ink:#F2EEE8;color-scheme:dark}
+:root{box-sizing:border-box;--frame-bg:#DCD6CC;--scale:1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--frame-bg:#050505}}
+:root[data-theme="dark"]{--frame-bg:#050505}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:8px}
+.device{position:relative;width:100%;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);overflow:hidden;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+.status,.island,.homebar{display:none}
+.app{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-top:var(--st);position:relative;scrollbar-width:none;overscroll-behavior:contain}
+.app::-webkit-scrollbar{display:none}
+.device.nonav .app{padding-bottom:var(--sb)}
+@media (min-width:600px) and (min-height:640px){
+ body{background:var(--frame-bg);display:grid;place-items:center;height:100vh;overflow:hidden}
+ .device{width:440px;height:956px;flex:none;border-radius:64px;border:12px solid #141414;box-shadow:0 0 0 2px #3a3a3a,0 30px 80px rgba(0,0,0,.35);transform:scale(var(--scale));--st:54px;--sb:30px}
+ .status{display:flex;position:absolute;top:0;left:0;right:0;height:54px;padding:0 30px 0 42px;align-items:center;justify-content:space-between;font-weight:700;font-size:16px;z-index:30;background:var(--bg);color:var(--ink)}
+ .status svg{height:13px;width:auto;margin-left:6px;vertical-align:middle}
+ .island{display:block;position:absolute;top:11px;left:50%;transform:translateX(-50%);width:126px;height:37px;border-radius:20px;background:#000;z-index:31}
+ .homebar{display:block;position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:140px;height:5px;border-radius:3px;background:var(--ink);opacity:.85;z-index:50;pointer-events:none}
+}
+.pad{padding:0 20px}
+.bar{display:flex;align-items:center;gap:10px;padding:14px 20px 8px;min-height:56px}
+.icon-btn{width:38px;height:38px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:18px;flex:none}
+h2{font-size:24px;line-height:1.3;margin:6px 0 6px;font-weight:800;letter-spacing:-.03em}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 12px}
+.sec b{font-size:16px}
+.sec button{font-size:13px;color:var(--muted)}
+.btn{display:block;width:100%;border-radius:16px;background:var(--green);color:var(--green-ink);padding:16px;font-size:16px;font-weight:700;text-align:center}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.dark{background:var(--dark);color:var(--dark-ink)}
+.btn.line{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:500;background:var(--surface);border:1px solid var(--line)}
+.chip .d{width:6px;height:6px;border-radius:50%;background:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 15px;font-size:14.5px}
+.pick button[aria-pressed="true"]{background:var(--red-bg);color:var(--red);border:2px solid var(--red);padding:8px 14px;font-weight:700}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--accent);flex:none;font-size:17px}
+/* splash */
+.splash{min-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:60px 24px 30px;background:radial-gradient(120% 60% at 50% 20%,var(--green-bg),transparent 70%)}
+.light{display:flex;gap:14px;padding:16px 20px;border-radius:999px;background:var(--surface);box-shadow:0 12px 30px rgba(60,40,20,.12)}
+.light span{width:52px;height:52px;border-radius:50%}
+.light span:nth-child(1){background:var(--red);box-shadow:0 0 22px var(--red)}
+.light span:nth-child(2){background:var(--accent);box-shadow:0 0 22px var(--accent)}
+.light span:nth-child(3){background:var(--green);box-shadow:0 0 22px var(--green)}
+@media (prefers-reduced-motion:no-preference){.light span{animation:blink 2.4s infinite}.light span:nth-child(2){animation-delay:.8s}.light span:nth-child(3){animation-delay:1.6s}
+@keyframes blink{0%,100%{opacity:.35}15%,45%{opacity:1}}}
+.sym{margin-top:24px;filter:drop-shadow(0 16px 24px rgba(60,40,20,.18))}
+.word{margin-top:28px;display:block}
+@media (prefers-reduced-motion:no-preference){.sym .lt{animation:sig 3s infinite}.sym .lt+.lt{animation-delay:1s}@keyframes sig{0%,100%{opacity:1}40%,60%{opacity:.45}}}
+#island{cursor:pointer}
+.logo{font-size:38px;font-weight:800;color:var(--green);margin:46px 0 0;letter-spacing:-.03em}
+.splash .tag{font-size:24px;font-weight:800;line-height:1.35;margin:34px 0 12px;letter-spacing:-.03em}
+.splash .tag em{font-style:normal;color:var(--green)}
+.splash .grow{flex:1}
+.splash .alt{margin-top:16px;font-size:13px;color:var(--muted);display:flex;gap:14px;justify-content:center}
+.splash .alt button{text-decoration:underline;text-underline-offset:3px}
+/* onboarding */
+.prog{height:4px;background:var(--line);border-radius:4px;margin:4px 20px 0;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--green);transition:width .3s}
+.field{width:100%;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:15px 16px;font-size:17px}
+.bottom{position:sticky;bottom:0;padding:14px 20px 16px;background:linear-gradient(transparent,var(--bg) 30%)}
+.addrow{display:flex;align-items:center;gap:12px;padding:14px 16px;text-align:left;width:100%}
+.addrow .ic{width:40px;height:40px;border-radius:12px;background:var(--green-bg);color:var(--green);display:grid;place-items:center;font-size:20px;flex:none}
+.addrow b{display:block;font-size:15px}
+/* home */
+.search{display:flex;align-items:center;gap:10px;padding:13px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);margin-top:16px}
+.search input{border:0;background:none;outline:none;flex:1;font-size:15px}
+.brands{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px}
+.brand{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px}
+.mark{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px}
+.visit{display:flex;align-items:center;gap:12px;padding:14px;width:100%;text-align:left;margin-bottom:10px}
+.visit .mark{width:46px;height:46px;border-radius:14px;font-size:17px}
+.visit b{display:block}
+.pill{border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-safe{background:var(--green-bg);color:var(--green)}.p-warn{background:var(--amber-bg);color:var(--amber)}.p-danger{background:var(--red-bg);color:var(--red)}
+/* nav */
+nav{flex:none;background:var(--surface);border-top:1px solid var(--line);display:flex;padding:9px 0 calc(6px + var(--sb));z-index:20}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--muted)}
+nav button[aria-current="page"]{color:var(--ink);font-weight:700}
+nav svg{width:22px;height:22px}
+/* store */
+.store-h{text-align:center;flex:1;min-width:0}
+.store-h b{display:block;font-size:16px}
+.store-h span{font-size:12px;color:var(--muted)}
+.summary{display:flex;gap:6px;align-items:center;padding:12px 14px;margin:6px 0 12px}
+.summary .total{margin-left:auto;font-size:12.5px;color:var(--muted)}
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.filters button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:13.5px;white-space:nowrap}
+.filters button[aria-pressed="true"]{background:var(--dark);color:var(--dark-ink);border-color:var(--dark);font-weight:700}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;margin-top:10px}
+.sw{width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw[aria-checked="true"]{background:var(--green)}.sw[aria-checked="true"]::after{transform:translateX(18px)}
+.group{margin-top:22px}
+.ghead{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:10px;padding-left:10px;border-left:3px solid}
+.ghead .n{font-weight:400;font-size:13px;color:var(--muted)}
+.item{display:flex;gap:12px;padding:12px;width:100%;text-align:left;margin-bottom:10px;align-items:center}
+.thumb{width:64px;height:64px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:32px;flex:none}
+.item .info{flex:1;min-width:0}
+.item b{display:block;font-size:15.5px}
+.item .price{font-size:13.5px;color:var(--muted)}
+.item .chips{margin-top:6px}
+.item .chip{font-size:11.5px;padding:2px 8px}
+.c-safe{background:var(--green-bg);color:var(--green);border-color:transparent}
+.c-warn{background:var(--amber-bg);color:var(--amber);border-color:transparent}
+.c-danger{background:var(--red-bg);color:var(--red);border-color:transparent}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;align-self:flex-start;margin-top:4px}
+/* detail */
+.hero{height:280px;display:grid;place-items:center;font-size:130px;position:relative;margin-bottom:-36px}
+.hero .bar{position:absolute;top:0;left:0;right:0;justify-content:space-between}
+.verdict{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:18px;position:relative}
+.verdict .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;flex:none}
+.verdict b{font-size:17px;display:block}
+.v-danger{background:var(--red-bg);color:var(--red)}.v-danger .ic{background:var(--red)}
+.v-warn{background:var(--amber-bg);color:var(--amber)}.v-warn .ic{background:var(--amber)}
+.v-safe{background:var(--green-bg);color:var(--green)}.v-safe .ic{background:var(--green)}
+.verdict p{margin:2px 0 0;font-size:13.5px;color:var(--ink);opacity:.85}
+.title-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px}
+.title-row h3{font-size:22px;margin:0;font-weight:800;letter-spacing:-.02em}
+.title-row .pr{font-size:19px;font-weight:800}
+.al{display:flex;flex-wrap:wrap;gap:6px}
+.al span{border-radius:10px;padding:6px 12px;font-size:14px;background:var(--soft)}
+.al span.hit{background:var(--red-bg);color:var(--red);font-weight:700}
+.al span.may{background:var(--amber-bg);color:var(--amber);font-weight:700}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.who{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.who:last-child{border-bottom:0}
+.who .av{width:34px;height:34px;font-size:14px}
+.who .t{flex:1;min-width:0;font-size:14px}
+.nutri{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.nutri div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 4px;text-align:center}
+.nutri b{display:block;font-size:17px}
+.nutri span{font-size:11.5px;color:var(--muted)}
+.actions{display:flex;gap:8px;margin-top:20px}
+.actions button{flex:1;padding:12px;border-radius:14px;font-size:13.5px;border:1px solid var(--line);background:var(--surface)}
+.actions button.g{color:var(--green);border-color:var(--green)}
+/* my */
+.me{background:var(--dark);color:var(--dark-ink);border-radius:22px;padding:20px}
+.me .top{display:flex;align-items:center;gap:12px}
+.me b{font-size:19px;display:block}
+.me .chips{margin-top:14px}
+.me .chip{background:#fff;color:#1F1D1A;border:0}
+.fam{display:flex;align-items:center;gap:12px;padding:14px;width:100%;text-align:left;margin-bottom:10px}
+.fam .t{flex:1;min-width:0}
+.fam b{display:block}
+.list{overflow:hidden}
+.list button{display:flex;justify-content:space-between;width:100%;padding:15px 16px;border-bottom:1px solid var(--line);text-align:left}
+.list button:last-child{border-bottom:0}
+/* sheet & toast */
+.scrim{position:absolute;inset:0;background:rgba(20,15,10,.45);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;border-radius:24px 24px 0 0;padding:20px 20px calc(20px + var(--sb));max-height:88%;overflow:auto}
+.sheet h4{font-size:19px;margin:0 0 14px}
+.seg{display:flex;gap:6px;margin:10px 0 16px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--green);color:var(--green-ink);border-color:var(--green);font-weight:700}
+.toast{position:absolute;left:50%;bottom:calc(84px + var(--sb));transform:translateX(-50%);background:var(--dark);color:var(--dark-ink);padding:11px 18px;border-radius:12px;font-size:14px;z-index:60;max-width:90%;text-align:center}
+@media (prefers-reduced-motion:no-preference){.screen{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sheet{animation:up .25s ease-out}@keyframes up{from{transform:translateY(40px)}to{transform:none}}}
+</style>
+</head>
+<body>
+<div class="device nonav" id="device">
+ <div class="status" aria-hidden="true"><span>9:41</span><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.3-1.3A10.3 10.3 0 0 0 8 .7 10.3 10.3 0 0 0 .7 3.6L2 4.9a8.4 8.4 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.3-1.3A6.6 6.6 0 0 0 8 4.3a6.6 6.6 0 0 0-4.7 1.8l1.3 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.7l2-2a2.9 2.9 0 0 0-4 0z" fill="currentColor"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="1.8" fill="currentColor"/><rect x="24" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".45"/></svg></span></div>
+ <div class="island" id="island" role="button" tabindex="0" aria-label="처음 화면으로" title="처음 화면으로"></div>
+ <div class="app" id="app"></div>
+ <div id="navslot"></div>
+ <div id="layer"></div>
+ <div class="homebar" aria-hidden="true"></div>
+</div>
+<script>
+const ALL=["난류","우유","메밀","땅콩","대두","밀","고등어","게","새우","돼지고기","복숭아","토마토","호두","닭고기","쇠고기","오징어","조개류","잣","아황산류","굴","전복","홍합"];
+/* 더미 데이터: 실제 브랜드가 아닌 가상 매장·메뉴 */
+const M=(n,p,c,e,a,may,nu,w,why)=>({n,p,c,e,a,may:may||[],nu,w:w||"1개",why});
+const BRANDS=[
+ {id:"A",name:"버거 A",branch:"강남역점",cat:"햄버거",color:"#E5484D",menus:[
+  M("언빌리버블 버거",7200,"버거","🍔",["새우","밀","대두","난류","쇠고기","토마토","아황산류"],[],[540,28,42,24],"220g"),
+  M("치킨 디럭스 버거",7500,"버거","🍔",["닭고기","밀","대두","난류"],[],[610,31,52,29],"240g"),
+  M("클래식 치즈버거",5900,"버거","🍔",["우유","밀","대두","쇠고기","토마토"],[],[480,24,38,25],"190g"),
+  M("불고기 버거",4800,"버거","🍔",["밀","대두","돼지고기","난류"],[],[420,19,44,17],"180g"),
+  M("감자튀김 (R)",2900,"사이드","🍟",[],["새우"],[330,16,42,4],"110g","새우 메뉴와 같은 튀김기를 사용해요"),
+  M("치즈 스틱",3200,"사이드","🧀",["우유","밀"],[],[260,15,20,11],"80g"),
+  M("치킨 너겟 6조각",3500,"사이드","🍗",["닭고기","밀","대두"],["새우"],[290,17,18,15],"100g","새우 메뉴와 같은 튀김기를 사용해요"),
+  M("소프트콘",1200,"디저트","🍦",["우유","대두"],["땅콩"],[180,6,28,4],"110g","땅콩 토핑과 같은 기계를 사용해요"),
+  M("오리지널 콜라 (L)",2500,"음료","🥤",[],[],[200,0,50,0],"500ml"),
+  M("레몬에이드",2800,"음료","🍋",[],[],[150,0,38,0],"400ml")]},
+ {id:"B",name:"피자 B",branch:"역삼점",cat:"피자",color:"#E8950F",menus:[
+  M("페퍼로니 피자",21900,"피자","🍕",["돼지고기","쇠고기","우유","밀","대두","토마토"],[],[270,12,28,12],"1조각"),
+  M("포테이토 피자",22900,"피자","🍕",["우유","밀","대두","난류","돼지고기"],[],[290,13,32,11],"1조각"),
+  M("쉬림프 골드 피자",27900,"피자","🍕",["새우","우유","밀","대두","난류","토마토"],[],[310,14,33,13],"1조각"),
+  M("고구마 피자",23900,"피자","🍕",["우유","밀","대두"],["땅콩"],[300,12,38,10],"1조각","땅콩 크러스트와 같은 작업대를 사용해요"),
+  M("오븐 스파게티",6900,"사이드","🍝",["우유","밀","토마토","돼지고기"],[],[520,20,62,21],"300g"),
+  M("버팔로 윙",7900,"사이드","🍗",["닭고기","대두","밀"],[],[420,26,10,34],"8조각"),
+  M("콘 샐러드",3500,"사이드","🥗",["난류","대두"],[],[160,11,13,2],"100g"),
+  M("제로 콜라 1.25L",2500,"음료","🥤",[],[],[0,0,0,0],"250ml")]},
+ {id:"C",name:"베이커리 C",branch:"강남점",cat:"제과제빵",color:"#3A63D9",menus:[
+  M("소금빵",3200,"빵","🥐",["우유","밀"],[],[280,15,30,6],"1개"),
+  M("호두 파이",4800,"빵","🥧",["호두","밀","난류","우유","대두"],[],[420,24,46,7],"1개"),
+  M("땅콩 크림빵",2900,"빵","🍞",["땅콩","밀","우유","난류","대두"],[],[350,16,42,9],"1개"),
+  M("통밀 바게트",4500,"빵","🥖",["밀"],["호두","땅콩"],[250,1,52,9],"100g","견과류 빵과 같은 오븐을 사용해요"),
+  M("복숭아 타르트",5900,"케이크","🍑",["복숭아","밀","우유","난류","아황산류"],[],[330,17,40,5],"1개"),
+  M("햄 치즈 샌드위치",6500,"샌드위치","🥪",["돼지고기","우유","밀","난류","대두","토마토"],[],[480,22,46,22],"1개"),
+  M("쌀 카스텔라",4200,"케이크","🍰",["난류"],["우유"],[300,8,50,7],"1개","우유 반죽과 같은 믹서를 사용해요"),
+  M("아메리카노",3500,"음료","☕",[],[],[10,0,2,1],"355ml")]},
+ {id:"D",name:"아이스크림 D",branch:"신논현점",cat:"아이스크림",color:"#D9539A",menus:[
+  M("바닐라 싱글",3900,"아이스크림","🍨",["우유","난류"],[],[240,13,27,4],"115g"),
+  M("호두 크런치",3900,"아이스크림","🍨",["우유","호두","대두"],["땅콩"],[270,16,28,5],"115g","같은 스쿱을 사용할 수 있어요"),
+  M("딸기 요거트",3900,"아이스크림","🍓",["우유"],[],[220,8,34,4],"115g"),
+  M("복숭아 소르베",3900,"아이스크림","🍑",["복숭아"],["우유"],[160,0,40,0],"115g","같은 스쿱을 사용할 수 있어요"),
+  M("레인보우 샤베트",3900,"아이스크림","🍧",[],["우유"],[150,1,34,1],"115g","같은 스쿱을 사용할 수 있어요"),
+  M("초코칩 쉐이크",5900,"음료","🥤",["우유","대두","밀"],[],[480,20,66,9],"400ml")]},
+ {id:"E",name:"도넛 E",branch:"강남역점",cat:"제과제빵",color:"#9A6233",menus:[
+  M("오리지널 글레이즈드",1900,"도넛","🍩",["밀","우유","대두","난류"],[],[200,11,23,3],"1개"),
+  M("땅콩 크런치 도넛",2300,"도넛","🍩",["땅콩","밀","우유","대두","난류"],[],[280,16,30,5],"1개"),
+  M("쌀 도넛",2100,"도넛","🍩",["대두"],["밀","우유"],[220,10,30,2],"1개","일반 도넛과 같은 튀김기를 사용해요"),
+  M("크림치즈 베이글",3900,"베이글","🥯",["밀","우유"],[],[360,12,52,12],"1개"),
+  M("아이스 아메리카노",3000,"음료","☕",[],[],[10,0,2,1],"400ml")]},
+ {id:"F",name:"버거 F",branch:"교대점",cat:"햄버거",color:"#2BA45C",menus:[
+  M("싸이 치킨버거",4900,"버거","🍔",["닭고기","밀","대두","난류","토마토"],["새우"],[560,30,46,26],"230g","새우 패티와 같은 튀김기를 사용해요"),
+  M("새우 버거",4500,"버거","🍔",["새우","밀","대두","난류"],[],[480,22,50,16],"200g"),
+  M("그릴드 비프버거",6500,"버거","🍔",["쇠고기","밀","대두","우유","토마토"],[],[590,32,40,31],"240g"),
+  M("감자튀김",2000,"사이드","🍟",[],[],[300,15,38,4],"110g"),
+  M("치즈볼 4개",2500,"사이드","🧀",["우유","밀","대두"],[],[240,13,22,8],"80g"),
+  M("콜라 (M)",1800,"음료","🥤",[],[],[150,0,38,0],"400ml")]}
+];
+const COLORS=["#F4B63F","#7BB8E8","#E88BA6","#8FCB9B","#B79BE0"];
+const DEMO={onboarded:true,me:{name:"홍길동",al:["우유","땅콩","새우"]},family:[{name:"홍하나",rel:"자녀",age:7,al:["우유","난류","땅콩","호두","새우"],sens:"높음"}],recent:[{id:"F",when:"어제"},{id:"C",when:"3일 전"}],withFam:false};
+function load(){try{const v=JSON.parse(localStorage.getItem("allerview"));if(v&&v.me)return v}catch(e){}return null}
+function save(){try{localStorage.setItem("allerview",JSON.stringify(D))}catch(e){}}
+let D=load()||{onboarded:false,me:{name:"",al:[]},family:[],recent:[],withFam:false};
+let S={screen:D.onboarded?"home":"splash",step:1,store:null,menu:null,filter:"전체",sort:"안전순",q:"",editAl:false,from:"home"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const won=n=>n.toLocaleString("ko-KR")+"원";
+const brand=id=>BRANDS.find(b=>b.id===id);
+const people=()=>[{...D.me,me:true},...(D.withFam?D.family:[])];
+const activeAl=()=>[...new Set(people().flatMap(p=>p.al))];
+function judge(m,al=activeAl()){const hit=m.a.filter(x=>al.includes(x));const may=m.may.filter(x=>al.includes(x));
+ return hit.length?{k:"danger",hit,may}:may.length?{k:"warn",hit,may}:{k:"safe",hit,may}}
+const K={safe:{t:"안전하게 드실 수 있어요",s:"안전",pill:"p-safe",c:"var(--green)"},warn:{t:"주의가 필요해요",s:"주의",pill:"p-warn",c:"var(--amber)"},danger:{t:"드시면 안 돼요",s:"위험",pill:"p-danger",c:"var(--red)"}};
+function toast(t){const el=document.createElement("div");el.className="toast";el.setAttribute("role","status");el.textContent=t;$("#device").appendChild(el);setTimeout(()=>el.remove(),2000)}
+const ICON={home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',me:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>'};
+function nav(cur){return `<nav aria-label="하단 메뉴">${[["home","홈",ICON.home],["search","탐색",ICON.search],["near","주변",ICON.pin],["my","마이",ICON.me]].map(([k,l,i])=>`<button data-nav="${k}" ${cur===k?'aria-current="page"':""}>${i}${l}</button>`).join("")}</nav>`}
+const back='<button class="icon-btn" data-back aria-label="뒤로">‹</button>';
+
+function render(){
+ const app=$("#app");let h="";const sc=S.screen;
+ const hasNav=["home","store","detail","my"].includes(sc);$("#device").classList.toggle("nonav",!hasNav);$("#navslot").innerHTML=hasNav?nav(sc==="my"?"my":"home"):"";
+ if(sc==="splash"){
+  h=`<div class="splash screen"><svg class="sym" viewBox="0 0 150 226" width="118" aria-hidden="true"><g transform="rotate(-12 75 112)"><g fill="var(--ink)"><circle cx="75" cy="50" r="41"/><circle cx="75" cy="112" r="41"/><circle cx="75" cy="174" r="41"/></g><circle class="lt" cx="75" cy="50" r="28" fill="#E5484D"/><circle class="lt" cx="75" cy="112" r="28" fill="#F4B63F"/><circle cx="75" cy="174" r="28" fill="#2BA45C"/><g fill="#fff" opacity=".9"><ellipse cx="64" cy="39" rx="7" ry="4.5" transform="rotate(-35 64 39)"/><ellipse cx="64" cy="101" rx="7" ry="4.5" transform="rotate(-35 64 101)"/></g><path d="M62 175 l9 9 l17 -19" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+  <svg class="word" viewBox="0 0 305 161" width="220" role="img" aria-label="알러뷰"><path fill="#FF0074" fill-rule="evenodd" d="M39.00 84.12 L36.38 86.62 L35.25 90.00 L35.25 92.25 L36.00 95.00 L37.12 96.62 L38.50 97.88 L40.12 98.88 L43.88 99.75 L63.38 99.62 L66.50 100.00 L67.75 100.75 L69.25 102.50 L70.00 104.75 L70.00 108.00 L68.88 110.38 L67.12 111.75 L66.00 112.12 L64.38 112.38 L47.38 112.38 L44.38 113.00 L41.62 114.25 L40.12 115.25 L38.12 117.00 L36.50 119.12 L35.12 122.00 L34.62 126.12 L34.62 147.38 L35.25 151.00 L37.00 154.38 L40.38 157.75 L44.50 159.75 L46.00 160.00 L81.25 160.12 L83.75 159.75 L85.38 158.88 L88.00 156.25 L88.75 154.88 L89.38 152.62 L89.38 150.00 L88.75 147.50 L87.25 145.25 L86.00 144.12 L83.88 143.12 L81.75 142.75 L58.12 142.75 L57.00 142.50 L55.12 141.75 L53.88 140.38 L53.12 137.25 L53.12 134.12 L54.12 131.12 L55.12 130.12 L56.00 129.75 L58.12 129.38 L75.25 129.38 L78.25 128.88 L82.38 126.88 L85.75 123.62 L86.88 121.88 L87.62 119.50 L87.88 117.88 L87.88 93.88 L87.62 92.25 L86.50 89.12 L85.62 87.75 L83.00 85.12 L79.62 83.38 L76.38 82.75 L43.50 82.62 L41.25 83.00ZM23.62 4.00 L21.00 4.88 L19.50 5.12 L18.50 5.75 L16.75 6.25 L11.75 9.25 L8.00 12.38 L6.12 14.50 L4.25 17.12 L2.12 21.50 L1.00 26.00 L0.62 29.25 L0.62 33.62 L1.38 38.88 L3.12 43.88 L5.50 47.88 L9.50 52.25 L12.50 54.62 L15.38 56.38 L17.12 57.00 L18.38 57.75 L19.75 58.00 L21.50 58.75 L26.12 59.62 L34.12 59.62 L39.12 58.62 L40.50 58.00 L41.88 57.75 L42.75 57.12 L44.12 56.62 L46.25 55.50 L48.75 53.75 L51.38 51.50 L53.50 49.25 L56.62 44.75 L57.75 42.38 L58.00 41.00 L58.75 39.38 L59.62 34.75 L59.75 30.00 L59.50 27.25 L58.75 23.50 L56.62 18.50 L54.12 14.75 L49.88 10.38 L46.88 8.25 L43.50 6.38 L41.88 5.88 L40.50 5.12 L39.00 4.88 L37.12 4.12 L33.50 3.62 L27.62 3.50ZM26.12 21.00 L29.12 20.50 L30.62 20.50 L34.50 21.12 L36.25 22.00 L37.62 23.00 L39.75 25.12 L40.88 27.00 L41.62 30.38 L41.62 32.50 L40.88 36.00 L39.62 38.25 L37.88 40.00 L36.50 41.00 L34.75 41.88 L32.38 42.38 L28.75 42.50 L25.38 41.75 L22.25 39.88 L20.88 38.50 L19.75 36.75 L19.00 34.75 L18.75 32.88 L18.75 29.88 L19.12 27.62 L20.12 25.62 L21.38 24.00 L23.88 22.12ZM83.00 1.50 L80.12 2.12 L77.38 4.00 L75.88 6.12 L75.00 8.88 L75.00 69.62 L75.38 71.25 L76.38 73.25 L78.75 75.75 L81.00 76.88 L83.38 77.25 L85.50 77.25 L87.75 76.75 L89.88 75.38 L91.62 73.62 L92.88 71.25 L93.25 68.88 L93.25 48.88 L94.00 46.38 L95.25 45.12 L97.00 44.50 L104.75 44.38 L108.62 43.62 L110.50 42.38 L111.38 41.50 L112.62 39.38 L113.25 36.62 L113.25 35.00 L112.88 32.88 L111.88 30.62 L110.62 29.12 L109.38 28.25 L106.50 27.38 L97.62 27.25 L95.62 26.62 L94.38 25.38 L93.88 24.50 L93.25 22.00 L93.25 10.00 L92.50 6.88 L91.00 4.50 L88.50 2.25 L85.25 1.50Z"/><path fill="#BDB500" fill-rule="evenodd" d="M204.25 22.00 L203.00 22.25 L200.50 23.50 L198.62 25.50 L197.38 28.00 L196.88 30.38 L196.88 39.25 L196.50 41.00 L195.88 42.38 L195.38 42.88 L193.38 43.62 L185.00 43.62 L182.00 44.12 L180.62 44.88 L178.88 46.50 L178.00 47.75 L177.12 50.50 L177.12 53.88 L177.88 56.12 L179.12 58.00 L181.62 59.88 L184.88 60.75 L193.25 60.75 L194.50 61.12 L196.00 62.50 L196.62 63.75 L196.88 64.88 L196.88 90.00 L197.12 91.38 L198.12 93.62 L199.88 95.62 L201.38 96.62 L203.88 97.62 L207.75 97.75 L210.75 96.75 L213.12 94.62 L214.62 92.25 L215.12 89.25 L215.12 30.50 L214.62 27.25 L213.50 25.25 L212.50 24.12 L209.25 22.25 L208.00 22.00ZM125.75 2.12 L124.38 3.12 L123.12 4.50 L122.12 6.25 L121.50 9.00 L122.12 13.25 L123.25 15.12 L124.75 16.62 L126.75 17.75 L129.62 18.38 L151.12 18.38 L153.75 18.88 L154.50 19.25 L155.88 20.62 L156.88 23.00 L156.88 27.25 L155.88 29.12 L154.62 30.38 L153.38 31.00 L151.25 31.25 L136.00 31.12 L133.38 31.38 L130.00 32.12 L126.25 34.25 L123.12 37.38 L122.12 39.25 L121.25 41.62 L120.88 44.88 L120.88 66.62 L121.25 69.62 L122.12 72.00 L123.12 73.75 L125.62 76.50 L127.62 77.88 L129.50 78.75 L132.75 79.50 L170.12 79.50 L172.88 78.75 L174.12 78.00 L175.75 76.50 L176.75 74.75 L177.38 72.25 L177.38 70.00 L176.50 66.75 L175.62 65.50 L173.38 63.50 L169.75 62.25 L144.62 62.25 L143.00 62.00 L141.25 61.00 L140.38 60.00 L139.88 58.75 L139.38 55.12 L139.50 53.12 L140.00 50.75 L140.75 49.75 L141.88 48.88 L144.88 48.25 L162.38 48.25 L164.88 47.88 L167.25 47.00 L169.38 45.75 L170.62 44.75 L172.75 42.38 L173.75 40.62 L174.75 37.25 L174.75 12.00 L173.75 8.12 L172.12 5.62 L169.50 3.12 L167.62 2.12 L165.00 1.25 L163.50 1.00 L130.25 0.88 L128.12 1.12Z"/><path fill="#259C00" fill-rule="evenodd" d="M224.62 87.00 L224.75 88.62 L225.25 90.62 L226.12 92.12 L227.75 93.75 L229.00 94.62 L232.38 95.50 L236.75 95.50 L238.75 95.75 L239.75 96.12 L240.88 97.25 L241.62 98.62 L242.00 100.00 L242.00 107.75 L242.25 109.12 L243.00 111.12 L243.75 112.12 L245.50 113.62 L249.75 114.75 L252.50 114.50 L254.50 113.88 L256.00 112.88 L257.38 111.38 L258.75 107.88 L258.75 101.00 L259.00 98.88 L259.75 97.25 L260.75 96.12 L263.00 95.50 L265.75 95.50 L267.38 95.75 L268.25 96.12 L269.75 97.75 L270.38 100.38 L270.38 107.12 L271.25 110.62 L272.12 112.00 L273.25 113.12 L274.25 113.75 L276.25 114.38 L278.75 114.75 L280.25 114.62 L283.12 113.88 L285.12 112.50 L286.88 109.75 L287.38 107.62 L287.38 100.75 L287.75 98.50 L288.50 97.25 L289.62 96.12 L290.62 95.75 L292.00 95.50 L297.62 95.50 L300.00 94.88 L301.88 93.75 L302.75 92.88 L303.75 91.50 L304.38 90.00 L304.88 89.75 L304.88 84.75 L304.25 84.38 L303.50 82.62 L301.38 80.50 L300.50 80.00 L297.88 79.00 L295.62 78.88 L231.75 79.00 L228.50 80.12 L226.12 82.25 L225.12 84.12ZM287.62 1.75 L286.00 1.00 L282.38 0.62 L279.50 1.12 L276.25 3.25 L275.00 5.12 L274.12 7.62 L274.12 15.50 L273.88 17.00 L272.50 18.75 L270.62 19.25 L257.62 19.25 L256.38 18.88 L255.38 17.62 L254.88 16.12 L254.88 8.62 L254.50 7.25 L253.75 5.62 L252.75 4.38 L251.38 3.12 L249.75 2.12 L246.12 1.12 L244.00 1.38 L241.25 2.25 L239.75 3.25 L238.12 4.88 L237.00 6.88 L236.62 9.00 L236.62 54.88 L237.12 58.00 L238.12 60.38 L239.25 62.12 L241.38 64.38 L243.38 65.75 L245.50 66.62 L250.12 67.38 L278.75 67.38 L282.88 66.88 L284.88 66.12 L287.12 64.75 L289.38 62.50 L290.75 60.50 L291.75 57.88 L292.25 53.50 L292.25 9.00 L291.88 6.88 L290.75 4.50 L289.62 3.25ZM255.12 37.25 L256.75 35.88 L259.50 35.62 L269.50 35.62 L271.62 35.88 L272.50 36.25 L273.50 37.38 L274.00 38.50 L274.12 44.88 L273.62 48.00 L272.75 49.00 L270.88 49.88 L257.50 49.88 L256.25 49.50 L255.12 48.50 L254.75 46.62 L254.62 40.50 L254.88 37.88Z"/></svg>
+  <div class="muted small" style="margin-top:6px;letter-spacing:.08em">AllerView</div>
+  <div class="tag">키오스크 앞에서 <em>3초</em>,<br>안심하고 고르세요.</div>
+  <p class="muted small">알레르기 위험 메뉴를 자동으로 걸러내고,<br>안전한 메뉴만 보여드려요. 가족 모두의 한 끼를 지켜요.</p>
+  <div class="grow"></div>
+  <button class="btn" id="start" style="max-width:380px">시작하기</button>
+  <div class="alt"><button id="demo">예시 프로필로 둘러보기</button></div></div>`;
+ }
+ if(sc==="onb"){
+  const st=S.step,ed=S.editAl;
+  h=`<div class="screen"><div class="bar">${st>1||ed?back:'<span style="width:38px"></span>'}<span class="muted small" style="flex:1;text-align:center">${ed?"알레르기 수정":st+" / 3 단계"}</span>${st===2&&!ed?'<button class="small" id="skip" style="color:var(--green)">건너뛰기</button>':'<span style="width:38px"></span>'}</div>
+  ${ed?"":`<div class="prog"><i style="width:${st/3*100}%"></i></div>`}<div class="pad" style="padding-top:22px">`;
+  if(st===1)h+=`<h2>반가워요!<br>어떻게 불러드릴까요?</h2><p class="muted small">메뉴를 판정할 때 이름으로 구분해 보여드려요.</p>
+   <input class="field" id="nm" maxlength="10" placeholder="이름 또는 닉네임" value="${esc(D.me.name)}" style="margin-top:16px">`;
+  if(st===2)h+=`<h2>내가 피해야 할<br>식품을 선택해주세요</h2><p class="muted small">식약처 지정 알레르기 유발물질 22종 중에서 골라요. 여러 개 선택할 수 있어요.</p>
+   <div class="sec" style="margin-top:18px"><b class="small">선택된 알레르기 <span style="color:var(--red)">${D.me.al.length}개</span></b></div>
+   <div class="pick">${ALL.map(x=>`<button data-al="${x}" aria-pressed="${D.me.al.includes(x)}">${x}</button>`).join("")}</div>
+   ${ed?"":`<button class="card addrow" id="addfam" style="margin-top:22px"><span class="ic">＋</span><span style="flex:1"><b>가족 구성원 추가</b><span class="muted small">${D.family.length?D.family.map(f=>f.name).join(", ")+" 등록됨":"자녀, 부모님 알레르기 정보도 함께 관리"}</span></span><span class="muted">›</span></button>`}`;
+  if(st===3)h+=`<h2>준비됐어요,<br>${esc(D.me.name)} 님</h2><p class="muted small">이제 매장을 고르면 메뉴가 신호등 색으로 나눠져 보여요.</p>
+   <div class="card" style="padding:16px;margin-top:20px"><b>${esc(D.me.name)}</b><div class="chips" style="margin-top:8px">${D.me.al.length?D.me.al.map(a=>`<span class="chip"><span class="d"></span>${a}</span>`).join(""):'<span class="muted small">선택한 알레르기 없음</span>'}</div></div>
+   ${D.family.map(f=>`<div class="card" style="padding:16px;margin-top:10px"><b>${esc(f.name)}</b> <span class="muted small">${esc(f.rel)}</span><div class="chips" style="margin-top:8px">${f.al.map(a=>`<span class="chip"><span class="d"></span>${a}</span>`).join("")}</div></div>`).join("")}
+   <div style="margin-top:22px;display:flex;justify-content:center;gap:10px" aria-hidden="true">${["var(--red)","var(--amber)","var(--green)"].map((c,i)=>`<div style="text-align:center;font-size:12px" class="muted"><div style="width:28px;height:28px;border-radius:50%;background:${c};margin:0 auto 4px"></div>${["위험","주의","안전"][i]}</div>`).join("")}</div>`;
+  h+=`</div><div class="bottom"><button class="btn" id="next" ${st===1&&!D.me.name.trim()?"disabled":""}>${ed?"저장하기":st===1?"다음으로":st===2?`다음으로 (${D.me.al.length}개 선택됨)`:"알러뷰 시작하기"}</button></div></div>`;
+ }
+ if(sc==="home"){
+  const q=S.q.trim();const list=q?BRANDS.filter(b=>(b.name+b.branch+b.cat).includes(q)||b.menus.some(m=>m.n.includes(q))):BRANDS;
+  h=`<div class="screen"><div class="bar" style="padding-top:20px"><div style="flex:1"><div class="muted small">안녕하세요</div><div style="font-size:22px;font-weight:800">${esc(D.me.name)} 님 👋</div></div><button class="av" data-nav="my" aria-label="마이페이지" style="background:${COLORS[0]}">${esc(D.me.name[0]||"나")}</button></div>
+  <div class="pad"><div class="chips">${D.me.al.map(a=>`<span class="chip"><span class="d"></span>${a}</span>`).join("")}${D.family.length?`<span class="chip">+ 가족 ${D.family.length}명</span>`:""}</div>
+  <label class="search">${ICON.search.replace("<svg",'<svg width="18" height="18" style="color:var(--muted)"')}<input id="q" placeholder="매장, 브랜드, 메뉴 검색" value="${esc(S.q)}" aria-label="매장 또는 브랜드 검색"></label>
+  <div class="sec"><b>${q?`검색 결과 ${list.length}곳`:"인기 프랜차이즈"}</b>${q?"":'<span class="muted small">가맹점 50개 이상</span>'}</div>
+  ${list.length?`<div class="brands">${list.map(b=>`<button class="brand" data-store="${b.id}"><span class="mark" style="background:${b.color}">${b.id}</span>${esc(b.name)}</button>`).join("")}</div>`:`<p class="muted" style="text-align:center;padding:20px 0">“${esc(q)}”에 맞는 매장이 없어요. 브랜드 이름 일부로 검색해 보세요.</p>`}
+  ${q?"":`<div class="sec"><b>최근 방문</b></div>${D.recent.length?D.recent.map(r=>{const b=brand(r.id);const n=b.menus.filter(m=>judge(m).k==="safe").length;const top=b.menus.some(m=>judge(m).k==="danger")?"warn":"safe";
+   return `<button class="card visit" data-store="${b.id}"><span class="mark" style="background:${b.color}">${b.id}</span><span style="flex:1;min-width:0"><b>${esc(b.name)} · ${esc(b.branch)}</b><span class="muted small">${esc(r.when)} · 안전 메뉴 ${n}개</span></span><span class="pill p-safe">안전 ${n}</span></button>`}).join(""):'<p class="muted small">매장을 방문하면 여기에 기록돼요.</p>'}`}
+  </div></div>`;
+ }
+ if(sc==="store"){
+  const b=brand(S.store);const cats=["전체",...new Set(b.menus.map(m=>m.c))];
+  let ms=b.menus.map(m=>({m,j:judge(m)}));
+  const cnt={safe:0,warn:0,danger:0};ms.forEach(x=>cnt[x.j.k]++);
+  if(S.filter!=="전체")ms=ms.filter(x=>x.m.c===S.filter);
+  if(S.sort==="가격순")ms.sort((x,y)=>x.m.p-y.m.p);
+  const who=people();
+  h=`<div class="screen"><div class="bar">${back}<div class="store-h"><b>${esc(b.name)} · ${esc(b.branch)}</b><span>${who.map(p=>esc(p.name)).join("·")} 기준 (${activeAl().join("·")||"알레르기 없음"})</span></div><button class="icon-btn" id="share" aria-label="공유">⤴</button></div>
+  <div class="pad">
+  ${D.family.length?`<div class="card toggle"><span class="small"><b>가족 함께 보기</b><br><span class="muted">${D.family.map(f=>esc(f.name)).join(", ")} 알레르기까지 함께 판정해요</span></span><button class="sw" role="switch" aria-checked="${D.withFam}" id="fam" aria-label="가족 함께 보기"></button></div>`:""}
+  <div class="card summary"><span class="pill p-safe">● 안전 ${cnt.safe}</span><span class="pill p-warn">● 주의 ${cnt.warn}</span><span class="pill p-danger">● 위험 ${cnt.danger}</span><span class="total">총 ${b.menus.length}개</span></div>
+  <div class="filters">${["안전순","가격순"].map(s=>`<button data-sort="${s}" aria-pressed="${S.sort===s}">${s}</button>`).join("")}<span style="width:1px;background:var(--line);flex:none"></span>${cats.map(c=>`<button data-filter="${c}" aria-pressed="${S.filter===c}">${c}</button>`).join("")}</div>`;
+  const row=({m,j})=>`<button class="card item" data-menu="${esc(m.n)}"><span class="thumb" aria-hidden="true">${m.e}</span><span class="info"><b>${esc(m.n)}</b><span class="price">${won(m.p)}</span><span class="chips">${
+   j.k==="danger"?j.hit.map(x=>`<span class="chip c-danger">${x} 포함</span>`).join(""):j.k==="warn"?j.may.map(x=>`<span class="chip c-warn">${x} 교차오염 가능</span>`).join(""):`<span class="chip c-safe">${m.a.length?"내 알레르기 0":"알레르기 성분 0"}</span>`}</span></span><span class="dot" style="background:${K[j.k].c}" aria-label="${K[j.k].s}"></span></button>`;
+  if(S.sort==="안전순"){for(const k of ["safe","warn","danger"]){const g=ms.filter(x=>x.j.k===k);if(!g.length)continue;
+   h+=`<div class="group"><div class="ghead" style="border-color:${K[k].c}"><span style="color:${K[k].c}">●</span>${K[k].t}<span class="n">${g.length}개</span></div>${g.map(row).join("")}</div>`}}
+  else h+=`<div class="group">${ms.map(row).join("")}</div>`;
+  if(!ms.length)h+=`<p class="muted" style="text-align:center;padding:30px">이 분류에 메뉴가 없어요.</p>`;
+  h+=`<p class="note">알레르기 정보는 브랜드 공식 표시 자료 기준이에요. 주문 전 매장 안내도 함께 확인하세요. (현재 더미 데이터)</p></div></div>`;
+ }
+ if(sc==="detail"){
+  const b=brand(S.store),m=b.menus.find(x=>x.n===S.menu),j=judge(m),k=j.k;
+  const msg={danger:`이 메뉴에는 ${D.withFam?"등록된 가족의":"회원님의"} 알레르기 성분 <b>${j.hit.join(", ")}</b>이(가) 포함되어 있어요.`,warn:`${j.may.join(", ")}이(가) 섞일 수 있어요. ${esc(m.why||"")}`,safe:"등록된 알레르기 성분이 표시되지 않았어요. 교차오염은 매장에 한 번 더 확인하세요."}[k];
+  h=`<div class="screen"><div class="hero" style="background:linear-gradient(${b.color}22,transparent)"><div class="bar">${back}<button class="icon-btn" id="share" aria-label="공유">⤴</button></div><span aria-hidden="true">${m.e}</span></div>
+  <div class="pad"><div class="verdict v-${k}" role="status"><span class="ic">${k==="safe"?"✓":"!"}</span><div><b>${k==="danger"?"드시면 위험해요":k==="warn"?"주의가 필요해요":"안전하게 드실 수 있어요"}</b><p>${msg}</p></div></div>
+  <div class="title-row"><h3>${esc(m.n)}</h3><span class="pr">${won(m.p)}</span></div><div class="muted small">${esc(b.name)} · ${esc(b.branch)}</div>
+  ${D.withFam&&D.family.length?`<div class="sec"><b>구성원별 판정</b></div><div class="card">${people().map((p,i)=>{const jj=judge(m,p.al);return `<div class="who"><span class="av" style="background:${COLORS[i%5]}">${esc(p.name[0])}</span><span class="t"><b>${esc(p.name)}</b> <span class="muted small">${jj.k==="safe"?"해당 성분 없음":esc([...jj.hit,...jj.may].join(", "))}</span></span><span class="pill ${K[jj.k].pill}">${K[jj.k].s}</span></div>`}).join("")}</div>`:""}
+  <div class="sec"><b>알레르기 유발물질</b></div>
+  <div class="al">${m.a.length?m.a.map(x=>`<span class="${j.hit.includes(x)?"hit":""}">${j.hit.includes(x)?"● ":""}${x}</span>`).join(""):'<span>표시된 성분 없음</span>'}</div>
+  ${m.may.length?`<div class="sec" style="margin-top:18px"><b>교차오염 가능</b></div><div class="al">${m.may.map(x=>`<span class="${j.may.includes(x)?"may":""}">${x}</span>`).join("")}</div><p class="note">${esc(m.why||"")}</p>`:""}
+  <p class="note">※ <span style="color:var(--red);font-weight:700">빨간 항목</span>은 ${D.withFam?"등록된 구성원":"회원님"}이 등록한 알레르기예요.</p>
+  <div class="sec"><b>영양성분</b><span class="muted small">1회 제공량 (${esc(m.w)}) 기준</span></div>
+  <div class="nutri">${[["칼로리",m.nu[0],""],["지방",m.nu[1],"g"],["탄수화물",m.nu[2],"g"],["단백질",m.nu[3],"g"]].map(([l,v,u])=>`<div><b>${v}${u}</b><span>${l}</span></div>`).join("")}</div>
+  <div class="actions"><button id="report">⚠ 이 정보가 잘못됐어요</button><button class="g" id="official">공식 알레르기표 보기</button></div>
+  <p class="note">정보 기준일 2026-11-01 · 출처 ${esc(b.name)} 공식 알레르기 표시 (더미 데이터)</p></div></div>`;
+ }
+ if(sc==="my"){
+  h=`<div class="screen"><div class="bar" style="padding-top:20px"><div style="flex:1;font-size:20px;font-weight:800">마이페이지</div></div><div class="pad">
+  <div class="me"><div class="top"><span class="av" style="background:${COLORS[0]}">${esc(D.me.name[0]||"나")}</span><div style="flex:1"><b>${esc(D.me.name)}</b><span class="small" style="opacity:.75">알레르기 ${D.me.al.length}종 · 가족 ${D.family.length}명 등록</span></div></div>
+  <div class="chips">${D.me.al.map(a=>`<span class="chip"><span class="d"></span>${a}</span>`).join("")||'<span class="small" style="opacity:.75">선택한 알레르기 없음</span>'}</div></div>
+  <div class="sec"><b>가족 프로필</b><button id="addfam2">+ 추가</button></div>
+  ${D.family.map((f,i)=>`<div class="card fam"><span class="av" style="background:${COLORS[(i+1)%5]}">${esc(f.name[0])}</span><span class="t"><b>${esc(f.name)} <span class="muted small" style="font-weight:400">(${esc(f.rel)}${f.age?", "+f.age+"세":""})</span></b><span class="muted small">알레르기 ${f.al.length}종 · ${esc(f.al.join(", "))}</span></span>${f.sens==="높음"?'<span class="pill p-danger">민감도 높음</span>':""}<button class="muted small" data-delfam="${i}" aria-label="${esc(f.name)} 삭제">삭제</button></div>`).join("")}
+  <button class="card addrow" id="addfam"><span class="ic" style="background:var(--amber-bg);color:var(--amber)">＋</span><span style="flex:1"><b>가족 추가하기</b><span class="muted small">자녀, 부모님 등 함께 관리</span></span><span class="muted">›</span></button>
+  <div class="sec"><b>설정</b></div>
+  <div class="card list"><button id="editAl"><span>내 알레르기 수정</span><span class="muted">›</span></button><button id="src"><span>데이터 출처 안내</span><span class="muted">›</span></button><button id="reset"><span style="color:var(--red)">처음부터 다시 시작</span><span class="muted">›</span></button></div>
+  </div></div>`;
+ }
+ app.innerHTML=h;bind();
+}
+function famSheet(){
+ let f={name:"",rel:"자녀",age:"",al:[],sens:"보통"};
+ const draw=()=>{$("#layer").innerHTML=`<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="가족 구성원 추가"><h4>가족 구성원 추가</h4>
+  <input class="field" id="fn" placeholder="이름" maxlength="10" value="${esc(f.name)}">
+  <div class="seg">${["자녀","배우자","부모님","기타"].map(r=>`<button data-rel="${r}" aria-pressed="${f.rel===r}">${r}</button>`).join("")}<input class="field" id="fa" inputmode="numeric" placeholder="나이" value="${esc(f.age)}" style="width:80px;padding:8px 12px;font-size:14px"></div>
+  <b class="small">피해야 할 식품 ${f.al.length}개</b><div class="pick" style="margin:10px 0 16px">${ALL.map(x=>`<button data-fal="${x}" aria-pressed="${f.al.includes(x)}">${x}</button>`).join("")}</div>
+  <b class="small">민감도</b><div class="seg">${["보통","높음"].map(r=>`<button data-sens="${r}" aria-pressed="${f.sens===r}">${r}${r==="높음"?" (소량에도 반응)":""}</button>`).join("")}</div>
+  <button class="btn" id="fsave" ${f.name.trim()&&f.al.length?"":"disabled"}>${f.name.trim()?esc(f.name)+" 님 추가하기":"이름과 알레르기를 입력하세요"}</button>
+  <button class="btn line" id="fclose" style="margin-top:8px">닫기</button></div></div>`;
+  const keep=(id,key)=>{const el=$(id);el.oninput=e=>{f[key]=e.target.value;const p=e.target.selectionStart;draw();const n=$(id);n.focus();n.setSelectionRange(p,p)}};
+  keep("#fn","name");keep("#fa","age");
+  document.querySelectorAll("[data-rel]").forEach(b=>b.onclick=()=>{f.rel=b.dataset.rel;draw()});
+  document.querySelectorAll("[data-sens]").forEach(b=>b.onclick=()=>{f.sens=b.dataset.sens;draw()});
+  document.querySelectorAll("[data-fal]").forEach(b=>b.onclick=()=>{const a=b.dataset.fal;f.al=f.al.includes(a)?f.al.filter(x=>x!==a):[...f.al,a];draw()});
+  $("#fclose").onclick=close;$("#scrim").onclick=e=>{if(e.target.id==="scrim")close()};
+  $("#fsave").onclick=()=>{D.family.push({...f,name:f.name.trim(),age:parseInt(f.age)||null});save();close();toast(f.name.trim()+" 님을 추가했어요");render()};
+ };
+ const close=()=>{$("#layer").innerHTML=""};draw();
+}
+function go(sc,extra){Object.assign(S,{screen:sc},extra||{});render();$("#app").scrollTop=0}
+function bind(){
+ const on=(s,f)=>{const el=$(s);if(el)el.onclick=f};
+ on("#start",()=>go("onb",{step:1,editAl:false}));
+ on("#demo",()=>{D=JSON.parse(JSON.stringify(DEMO));save();go("home")});
+ const nm=$("#nm");if(nm){nm.oninput=e=>{D.me.name=e.target.value;$("#next").disabled=!D.me.name.trim()};nm.onkeydown=e=>{if(e.key==="Enter"&&D.me.name.trim())$("#next").click()}}
+ document.querySelectorAll("[data-al]").forEach(b=>b.onclick=()=>{const a=b.dataset.al;D.me.al=D.me.al.includes(a)?D.me.al.filter(x=>x!==a):[...D.me.al,a];render()});
+ on("#skip",()=>go("onb",{step:3}));
+ on("#next",()=>{if(S.editAl){save();toast("알레르기를 저장했어요");go("my",{editAl:false});return}
+  if(S.step<3)go("onb",{step:S.step+1});else{D.onboarded=true;D.me.name=D.me.name.trim();save();go("home")}});
+ on("#addfam",famSheet);on("#addfam2",famSheet);
+ document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{
+  if(S.screen==="onb"){if(S.editAl)go("my",{editAl:false});else go("onb",{step:S.step-1})}
+  else if(S.screen==="detail")go("store");else go("home")});
+ document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{const k=b.dataset.nav;
+  if(k==="home")go("home");else if(k==="my")go("my");else if(k==="search"){go("home");$("#q").focus()}else toast("주변 매장 찾기는 다음 버전에서 열려요")});
+ const q=$("#q");if(q)q.oninput=e=>{S.q=e.target.value;const p=e.target.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(p,p)};
+ document.querySelectorAll("[data-store]").forEach(b=>b.onclick=()=>{const id=b.dataset.store;D.recent=[{id,when:"방금"},...D.recent.filter(r=>r.id!==id)].slice(0,3);save();go("store",{store:id,filter:"전체",sort:"안전순"})});
+ document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{S.filter=b.dataset.filter;render()});
+ document.querySelectorAll("[data-sort]").forEach(b=>b.onclick=()=>{S.sort=b.dataset.sort;render()});
+ on("#fam",()=>{D.withFam=!D.withFam;save();render()});
+ document.querySelectorAll("[data-menu]").forEach(b=>b.onclick=()=>go("detail",{menu:b.dataset.menu}));
+ on("#share",()=>toast("공유 링크를 복사했어요 (데모)"));
+ on("#report",()=>toast("신고가 접수됐어요. 확인 후 반영할게요"));
+ on("#official",()=>toast("데모에서는 브랜드 공식 페이지로 연결되지 않아요"));
+ on("#editAl",()=>go("onb",{step:2,editAl:true}));
+ on("#src",()=>toast("메뉴 정보: 식약처 공공데이터 · 알레르기: 브랜드 공식 표시"));
+ on("#reset",()=>{if(confirm("저장된 프로필을 모두 지우고 처음부터 시작할까요?")){try{localStorage.removeItem("allerview")}catch(e){}D={onboarded:false,me:{name:"",al:[]},family:[],recent:[],withFam:false};go("splash")}});
+ document.querySelectorAll("[data-delfam]").forEach(b=>b.onclick=()=>{const i=+b.dataset.delfam;D.family.splice(i,1);if(!D.family.length)D.withFam=false;save();render()});
+}
+function fit(){const f=matchMedia("(min-width:600px) and (min-height:640px)").matches;const sc=f?Math.min(1,(innerHeight-40)/980,(innerWidth-40)/464):1;document.documentElement.style.setProperty("--scale",sc)}
+addEventListener("resize",fit);fit();
+$("#island").onclick=()=>{$("#layer").innerHTML="";go("splash",{step:1,editAl:false,q:""})};
+$("#island").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("#island").click()}};
+render();
+</script>
+</body>
+</html>

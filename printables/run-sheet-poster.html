@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>진행표 포스터 — AI 시빅해킹 캠프</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="print.css">
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  .wrap { padding: 12mm 14mm; height: 100%; display: flex; flex-direction: column; }
+  table { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
+  th, td { text-align: left; vertical-align: top; padding: 2.2mm 3mm; border-top: 0.3mm solid var(--line); }
+  th { font-size: 9pt; color: var(--muted); font-weight: 700; border-top: 0.5mm solid var(--ink); }
+  td.t { width: 22mm; font-weight: 700; white-space: nowrap; }
+  td.clock { width: 22mm; color: var(--muted); white-space: nowrap; }
+  td.step { width: 30mm; font-weight: 800; }
+  tr.part td { background: var(--card); }
+  .alerts { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6mm; font-size: 9.5pt; line-height: 1.55; }
+  .alerts b { display: block; font-size: 10pt; margin-bottom: 1mm; }
+</style>
+</head>
+<body>
+<p class="howto"><b>진행표 포스터</b> · A4 가로 1장. 진행자 책상과 벽에 붙여 둬요. 시작 시각이 14:00이 아니면 <b>시각</b> 칸을 손으로 고쳐 쓰세요.</p>
+
+<div class="page landscape">
+<div class="wrap">
+<p class="tag">AI 시빅해킹 캠프 · (○○하니까) 내가 만든다</p>
+<p class="h" style="margin-bottom:4mm">3시간 진행표</p>
+<table>
+<tr><th>흐른 시간</th><th>시각</th><th>단계</th><th>할 일</th><th>슬라이드</th></tr>
+<tr class="part"><td class="t">0:00</td><td class="clock">14:00</td><td class="step">열기</td><td>인사 · 안전 안내 · 시빅해킹 소개 · 여는 곳 소개 · 오늘 흐름 · 행동강령</td><td>1–7</td></tr>
+<tr><td class="t">0:15</td><td class="clock">14:15</td><td class="step">01 배우기</td><td>AI로 만드는 법 강의 (약 45분) — 끝에 공유 링크 만드는 법 시연</td><td>8</td></tr>
+<tr class="part"><td class="t">1:00</td><td class="clock">15:00</td><td class="step">02 찾기</td><td>짝 정하기 · 포스트잇·펜·카드 나눠 주기</td><td>9</td></tr>
+<tr class="part"><td class="t">1:05</td><td class="clock">15:05</td><td></td><td>① 포스트잇 쓰기 5분 · ② 짝궁과 인사 3분</td><td>10</td></tr>
+<tr class="part"><td class="t">1:13</td><td class="clock">15:13</td><td></td><td>③ 서로 인터뷰 12분 (6분씩)</td><td>11</td></tr>
+<tr class="part"><td class="t">1:25</td><td class="clock">15:25</td><td></td><td>④ 문장 완성 · 짝궁에게 읽어 주기 5분</td><td>12</td></tr>
+<tr><td class="t">1:30</td><td class="clock">15:30</td><td class="step">쉬기</td><td>10분 · 같은 짝궁끼리 다시 앉기</td><td>13</td></tr>
+<tr class="part"><td class="t">1:40</td><td class="clock">15:40</td><td class="step">03 만들기</td><td>흐름 소개 · 시작 5분 (문장 다시 읽기, 결과물 고르기)</td><td>14–15</td></tr>
+<tr class="part"><td class="t">1:45</td><td class="clock">15:45</td><td></td><td>첫 버전 30분</td><td>16–17</td></tr>
+<tr class="part"><td class="t">2:15</td><td class="clock">16:15</td><td></td><td>짝궁 피드백 10분 (5분씩)</td><td>18</td></tr>
+<tr class="part"><td class="t">2:25</td><td class="clock">16:25</td><td></td><td>고치기 25분 · 마지막 5분: 제목·한 줄 소개, 링크 확인하고 [모으는 곳]에 올리기</td><td>19</td></tr>
+<tr class="part"><td class="t">2:50</td><td class="clock">16:50</td><td></td><td>공유 10분 · 앞 화면에 띄우고 한 명씩 한 문장</td><td>20</td></tr>
+<tr><td class="t">3:00</td><td class="clock">17:00</td><td class="step">닫기</td><td>짝궁에게 “고마워” · 다음으로 이어지는 곳 안내</td><td>21</td></tr>
+</table>
+<div class="alerts">
+<div><b>찾기 시간 알림</b>포스트잇 5분 “짝궁이랑 인사해요!”<br>인터뷰 3분 “반 지났어요.” · 6분 “역할 바꿔요!”<br>12분 “포스트잇 선물 주고받아요!”</div>
+<div><b>첫 버전 · 피드백</b>15분 “반 왔어요.” · 25분 “10분 남았어요.”<br>30분 “5분 남았어요. 완벽하지 않아도 돼요.”<br>피드백 5분 “역할 바꿔요!”</div>
+<div><b>고치기</b>12분 “반 왔어요.”<br>20분 “5분 뒤 공유! 제목·한 줄 소개, 링크 올리기”<br>25분 “끝! 앞 화면에서 같이 봐요.”</div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,744 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>이키섬</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+/* Layout: 앱처럼 나뉜 7개 화면(하단 탭 5개) — 바다 배경 위 나무 테두리 양피지 보드. 의도적으로 한 가지 보드게임 세계관(단일 테마)으로 고정 */
+:root{
+  --sea:#2C7DB8; --sea-deep:#1C5C8F; --foam:#BFE3F5;
+  --parch:#F7E8C4; --parch-2:#EED6A0; --card:#FFF8E6;
+  --wood:#93602F; --wood-dark:#5C3815; --ink:#3A2410; --ink-soft:#6E5233;
+  --red:#D9442A; --red-dark:#8F2914; --gold:#F4BB2E; --gold-dark:#A77A0E;
+  --t-love:#E5607A; --t-good:#E9B71E; --t-world:#3C8A3B; --t-paid:#7F8C99;
+  --t-passion:#EC7424; --t-mission:#8CBF3F; --t-vocation:#2FA3A8; --t-profession:#BC5A34; --t-none:#9BA9B0;
+  --f-display:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-ui:"Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --waves:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='70'%3E%3Cpath d='M8 20q8-7 16 0t16 0M70 52q8-7 16 0t16 0' stroke='%23ffffff' stroke-opacity='.22' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--sea) var(--waves);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;padding-bottom:76px}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance;line-height:1.2}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:19;background:var(--wood-dark);box-shadow:0 3px 0 var(--wood)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--wood-dark)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:54px}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-size:1.4rem;color:var(--parch);text-decoration:none}
+.brand svg{width:26px;height:26px}
+.purse{display:flex;align-items:center;gap:6px;background:var(--parch);color:var(--ink);border-radius:999px;padding:3px 12px 3px 5px;font-family:var(--f-ui);font-size:.95rem;text-decoration:none;box-shadow:0 3px 0 var(--wood)}
+.purse svg{width:24px;height:24px}
+.purse b{font-family:var(--f-display);font-weight:400;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.purse.bump{animation:bump .6s}
+@keyframes bump{30%{transform:scale(1.25)}}
+
+/* bottom tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--wood-dark);box-shadow:0 -3px 0 var(--wood);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(4px,env(safe-area-inset-left,0px));padding-right:max(4px,env(safe-area-inset-right,0px))}
+.tabbar .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 0 7px;color:var(--parch-2);font-family:var(--f-ui);font-size:.8rem;text-decoration:none;opacity:.8}
+.tabbar a svg{width:24px;height:24px;fill:currentColor}
+.tabbar a[aria-current="page"]{color:var(--gold);opacity:1}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:11px 20px 10px;background:var(--red);color:#fff;font-family:var(--f-ui);font-size:1.05rem;text-decoration:none;box-shadow:0 5px 0 var(--red-dark);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--red-dark)}
+.btn.gold{background:var(--gold);color:var(--ink);box-shadow:0 5px 0 var(--gold-dark)}
+.btn.gold:active{box-shadow:0 1px 0 var(--gold-dark)}
+.btn.sm{font-size:.9rem;padding:8px 14px 7px}
+.link{background:none;border:0;padding:0;font-family:var(--f-ui);color:var(--sea-deep);text-decoration:underline;text-underline-offset:3px;font-size:.92rem}
+
+/* view heading on sea */
+.vhead{padding-block:22px 4px;color:#fff;text-align:center}
+.vhead h1{font-family:var(--f-display);font-size:clamp(1.9rem,8vw,2.5rem);text-shadow:0 4px 0 var(--sea-deep)}
+.vhead p{color:#EAF6FC;margin-top:6px;font-size:.97rem}
+
+/* parchment boards */
+.board{margin-block:24px;background:radial-gradient(120% 80% at 20% 0%,#FBF1D6 0,var(--parch) 45%,var(--parch-2) 100%);border:6px solid var(--wood);border-radius:22px;box-shadow:inset 0 0 0 2px var(--wood-dark),inset 0 0 30px rgba(140,90,30,.18),0 10px 0 rgba(0,0,0,.2);padding:24px 16px 20px}
+.ribbon{display:block;width:fit-content;max-width:100%;margin:-42px auto 14px;background:var(--red);color:#fff;font-family:var(--f-ui);font-size:1rem;padding:6px 26px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);text-align:center}
+.board h2{font-family:var(--f-display);font-size:clamp(1.45rem,6.5vw,1.8rem);text-align:center}
+.board .lead{text-align:center;color:var(--ink-soft);margin-top:8px;font-size:.95rem}
+
+/* home */
+.hero{padding-block:24px 8px;text-align:center;color:#fff}
+.kicker{display:inline-block;font-family:var(--f-ui);font-size:.95rem;background:var(--sea-deep);border-radius:999px;padding:4px 14px;color:var(--foam)}
+.hero h1{font-family:var(--f-display);font-size:clamp(2.1rem,9.5vw,3.1rem);margin-top:12px;text-shadow:0 4px 0 var(--sea-deep)}
+.hero h1 .hl{color:var(--gold)}
+.hero .sub{margin:10px auto 0;max-width:30em;color:#EAF6FC;font-size:1rem}
+.hero .cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:18px}
+.hero svg{width:100%;max-width:380px;height:auto;display:block;margin:12px auto 0}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.quick a{display:flex;flex-direction:column;gap:2px;background:var(--card);border:2.5px solid var(--wood);border-radius:14px;padding:12px;text-decoration:none;color:var(--ink);box-shadow:0 4px 0 var(--parch-2)}
+.quick b{font-family:var(--f-ui);font-weight:400;font-size:1.05rem}
+.quick small{color:var(--ink-soft);font-size:.82rem;line-height:1.4}
+.rules{display:grid;gap:10px;margin-top:16px}
+.rule{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center;background:var(--card);border:2.5px solid var(--wood);border-radius:14px;padding:10px 12px}
+.rule .no{width:46px;height:53px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--c);display:grid;place-items:center;color:#fff;font-family:var(--f-display);font-size:1.3rem}
+.rule h3{font-family:var(--f-ui);font-size:1.05rem}
+.rule p{font-size:.87rem;color:var(--ink-soft);line-height:1.5}
+
+/* hex tile buttons */
+.hexgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 6px;max-width:380px;margin:10px auto 0}
+.hx{border:0;background:none;padding:0;display:block;width:100%;aspect-ratio:.866/1;transition:transform .15s,filter .15s;filter:grayscale(.9) brightness(1.15) opacity(.6)}
+.hx span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;height:100%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--c);color:#fff;font-family:var(--f-ui);font-size:.78rem;line-height:1.1;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.hx span svg{width:42%;height:auto;fill:rgba(255,255,255,.95)}
+.hx[aria-pressed="true"]{filter:drop-shadow(0 4px 0 rgba(60,35,10,.45));transform:translateY(-3px)}
+.hx:active{transform:scale(.93)}
+.hx-none{grid-column:1/-1;margin-top:6px;border:2.5px dashed var(--wood);background:var(--card);border-radius:999px;padding:7px 12px;font-family:var(--f-ui);font-size:.95rem;color:var(--ink-soft);display:flex;align-items:center;justify-content:center;gap:6px}
+.hx-none svg{width:20px;height:20px;fill:var(--t-none);color:var(--t-none)}
+.hx-none small{font-size:.8rem}
+.hx-none[aria-pressed="true"]{background:var(--t-none);border-style:solid;color:#fff}
+.hx-none[aria-pressed="true"] svg{fill:#fff;color:#fff}
+
+/* write */
+.composer label{font-family:var(--f-ui);font-size:.98rem;color:var(--wood-dark);display:block}
+textarea{width:100%;min-height:96px;resize:vertical;border:2px solid var(--parch-2);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:.98rem;padding:10px 12px;margin-top:6px}
+textarea:focus-visible{border-color:var(--gold)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.hint{font-family:var(--f-ui);font-size:.85rem;color:var(--ink-soft)}
+.reward{text-align:center;display:grid;gap:12px;justify-items:center}
+.reward h2{color:var(--red)}
+.loot{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.loot .item{width:78px;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--f-ui);font-size:.85rem;animation:drop .6s cubic-bezier(.3,1.5,.5,1) both}
+.loot .item .hexi{width:64px;height:74px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--c);display:grid;place-items:center}
+.loot .item .hexi svg{width:30px;height:30px;fill:#fff;color:#fff}
+@keyframes drop{from{transform:translateY(-30px) scale(.4);opacity:0}}
+.reward .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:4px}
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-top:12px;scrollbar-width:thin}
+.filters button{flex:none;border:2px solid var(--wood);background:var(--card);border-radius:999px;padding:3px 12px;font-family:var(--f-ui);font-size:.85rem}
+.filters button[aria-pressed="true"]{background:var(--wood-dark);color:var(--parch);border-color:var(--wood-dark)}
+.log{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.log li{background:var(--card);border:2px solid var(--parch-2);border-radius:12px;padding:10px 12px;font-size:.92rem;scroll-margin-top:80px}
+.log .date{font-family:var(--f-ui);font-size:.78rem;color:var(--ink-soft)}
+.log li.flash{animation:flash 2s}
+@keyframes flash{0%,40%{background:#FFE79A;border-color:var(--gold)}}
+.tags{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.tag{font-family:var(--f-ui);font-size:.75rem;padding:1px 9px;border-radius:999px;color:#fff;background:var(--c)}
+.ex{font-family:var(--f-ui);font-size:.7rem;color:var(--wood);margin-left:6px;border:1px solid var(--wood);border-radius:6px;padding:0 5px}
+.empty-note{color:var(--ink-soft);text-align:center;font-size:.92rem;padding:10px}
+
+/* island */
+.wallet{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.coin{flex:none;display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--wood);border-radius:12px;padding:4px 10px 4px 4px;font-family:var(--f-ui);font-size:.85rem}
+.coin .hexi{width:26px;height:30px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--c);display:grid;place-items:center}
+.coin .hexi svg{width:15px;height:15px;fill:#fff;color:#fff}
+.coin b{font-family:var(--f-display);font-weight:400;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.mapwrap{position:relative;height:min(62vh,540px);min-height:320px;background:var(--sea) var(--waves);border:5px solid var(--wood);border-radius:20px;overflow:hidden;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.mapwrap svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.mapwrap svg:active{cursor:grabbing}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px}
+.zoom button{width:42px;height:42px;border-radius:12px;border:2px solid var(--wood-dark);background:var(--parch);font-family:var(--f-display);font-size:1.35rem;line-height:1;box-shadow:0 3px 0 var(--wood-dark);display:grid;place-items:center}
+.zoom button svg{width:22px;height:22px;fill:var(--ink)}
+.levelbadge{position:absolute;left:10px;top:10px;background:var(--parch);border:2px solid var(--wood-dark);border-radius:12px;padding:4px 10px;font-family:var(--f-ui);font-size:.85rem;line-height:1.3;box-shadow:0 3px 0 var(--wood-dark);max-width:58%}
+.levelbadge b{font-family:var(--f-display);font-weight:400;font-size:1.05rem;display:block;color:var(--red)}
+.maphint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-family:var(--f-ui);font-size:.82rem;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);pointer-events:none}
+.tile{cursor:pointer}
+.tile:focus-visible{outline:none}
+.tile:focus-visible polygon{stroke:var(--gold);stroke-width:4}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+
+/* report */
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.res .card{background:#fff;border:2.5px solid var(--wood);border-radius:10px;overflow:hidden;text-align:center;min-width:0}
+.res .card .top2{background:var(--c);height:38px;display:grid;place-items:center}
+.res .card .top2 svg{width:22px;height:22px;fill:#fff;color:#fff}
+.res .card.empty .top2{filter:grayscale(1) opacity(.45)}
+.res .card b{display:block;font-family:var(--f-display);font-size:1.35rem;line-height:1.2;margin-top:4px;font-variant-numeric:tabular-nums}
+.res .card small{display:block;font-family:var(--f-ui);font-size:.72rem;color:var(--ink-soft);padding:0 4px 6px;line-height:1.25}
+.scroll{background:var(--card);border:2.5px solid var(--wood);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:.92rem}
+.scroll b{font-family:var(--f-ui);font-weight:400;font-size:1.08rem;display:block;color:var(--wood-dark)}
+.scroll ul{margin:6px 0 0;padding-left:18px}
+.muted{color:var(--ink-soft)}
+.center{display:flex;justify-content:center;margin-top:16px}
+
+/* harbor */
+.ports{display:grid;gap:14px;margin-top:16px}
+.port{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:start}
+.port .anchor{width:54px;height:54px;border-radius:50%;background:var(--parch-2);border:3px solid var(--wood);display:grid;place-items:center}
+.port .anchor svg{width:28px;height:28px;fill:var(--wood-dark)}
+.port h3{font-family:var(--f-ui);font-size:1.12rem}
+.port p{font-size:.9rem;color:var(--ink-soft);line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-family:var(--f-ui);font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--sea);color:#fff}
+.letters{display:grid;gap:10px;margin-top:16px}
+.letter{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;background:#fff;border:2.5px solid var(--wood);border-radius:16px;padding:10px 12px}
+.letter svg{width:40px;height:40px}
+.letter .when{font-family:var(--f-ui);font-size:.85rem;color:var(--red)}
+.letter p{font-size:.9rem;line-height:1.5}
+
+/* guide */
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.rcard{background:var(--card);border:2.5px solid var(--wood);border-radius:12px;overflow:hidden;min-width:0}
+.rcard .art{background:var(--c);height:54px;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-family:var(--f-ui);font-size:.88rem;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.rcard .art svg{width:28px;height:28px;fill:#fff;color:#fff}
+.rcard .body{padding:8px 10px 10px}
+.rcard b{font-family:var(--f-ui);font-weight:400;font-size:1rem;display:block}
+.rcard small{display:block;color:var(--ink-soft);font-size:.8rem;line-height:1.45}
+.rcard.wide{grid-column:1/-1}
+.group-title{font-family:var(--f-ui);font-size:1rem;color:var(--wood-dark);margin-top:18px;text-align:center}
+
+/* family */
+.lighthouse{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;margin-top:12px}
+.lighthouse svg{width:64px;height:auto}
+.lighthouse p{font-family:var(--f-ui);font-size:1.08rem;line-height:1.45;color:var(--wood-dark)}
+.qcards{display:grid;gap:8px;margin-top:14px}
+.qcard{background:#fff;border:2px dashed var(--wood);border-radius:12px;padding:10px 12px;font-size:.93rem}
+.qcard::before{content:"질문 카드";display:block;font-family:var(--f-ui);font-size:.75rem;color:var(--red)}
+
+/* sheets */
+.scrim{position:fixed;inset:0;z-index:30;background:rgba(20,30,40,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--parch);border:5px solid var(--wood);border-bottom:0;border-radius:22px 22px 0 0;padding:18px max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));animation:up .3s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet .head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sheet h3{font-family:var(--f-display);font-size:1.35rem}
+.x{width:40px;height:40px;border-radius:50%;border:2px solid var(--wood);background:var(--card);font-size:1.2rem;line-height:1;flex:none}
+.sheet .rec{background:#fff;border:2px solid var(--parch-2);border-radius:14px;padding:12px 14px;margin-top:12px}
+.sheet .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ovmap{background:var(--sea) var(--waves);border:4px solid var(--wood);border-radius:16px;margin-top:12px}
+.ovmap svg{width:100%;height:250px;display:block}
+.ovnote{font-size:.82rem;color:var(--ink-soft);margin-top:12px;text-align:center}
+
+footer{text-align:center;color:#EAF6FC;font-family:var(--f-ui);font-size:.8rem;padding-block:6px 24px}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="이키섬 홈">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><polygon points="14,1 26,8 26,20 14,27 2,20 2,8" fill="#F1D592" stroke="#3A2410" stroke-width="1.5"/><polygon points="14,7 20,10.5 20,17.5 14,21 8,17.5 8,10.5" fill="#3C8A3B"/></svg>
+      이키섬
+    </a>
+    <a class="purse" id="purseLink" href="#island" aria-label="모은 타일 수, 내 섬으로 가기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1 22,6.5 22,17.5 12,23 2,17.5 2,6.5" fill="#F4BB2E" stroke="#5C3815" stroke-width="1.5"/><polygon points="12,6 17,9 17,15 12,18 7,15 7,9" fill="#fff" opacity=".55"/></svg>
+      <b id="purse">0</b>타일
+    </a>
+  </div>
+</header>
+
+<main>
+<!-- ============ HOME ============ -->
+<section data-view="home">
+  <div class="wrap">
+    <div class="hero">
+      <span class="kicker">서두르라고 재촉하지 않는 진로 앱</span>
+      <h1>한 줄 쓰면<br><span class="hl">땅 타일</span> 획득!</h1>
+      <p class="sub">진로 검사도, 마감도 없어요. 오늘 마음이 움직인 순간을 쓰면 그 경험에 맞는 땅 타일을 벌고, 타일이 쌓일수록 나만의 섬이 눈에 보이게 넓어져요.</p>
+      <div class="cta">
+        <a class="btn" href="#write">첫 타일 벌러 가기</a>
+        <a class="btn gold" href="#island">내 섬 보기</a>
+      </div>
+      <svg id="heroMap" role="img" aria-label="기록 26개로 넓어진 이키섬 예시"></svg>
+    </div>
+
+    <section class="board">
+      <span class="ribbon">이키섬 게임 규칙</span>
+      <h2>늦게 가도 지는 사람 없음</h2>
+      <div class="rules">
+        <div class="rule" style="--c:var(--t-world)"><div class="no">1</div><div><h3>진로 검사는 없다</h3><p>유형 검사로 나를 미리 나누지 않아요.</p></div></div>
+        <div class="rule" style="--c:var(--t-good)"><div class="no">2</div><div><h3>한 줄 = 타일 획득</h3><p>경험을 쓰고 땅을 고르면, 고른 땅마다 타일 1개씩.</p></div></div>
+        <div class="rule" style="--c:var(--t-love)"><div class="no">3</div><div><h3>타일은 섬이 된다</h3><p>모은 타일이 그대로 섬에 놓여 땅이 넓어져요.</p></div></div>
+        <div class="rule" style="--c:var(--t-vocation)"><div class="no">4</div><div><h3>점수도 순위도 없음</h3><p>내 섬은 내 속도로. 비교할 상대가 없어요.</p></div></div>
+      </div>
+    </section>
+
+    <div class="quick">
+      <a href="#guide"><b>타일 도감</b><small>8개의 땅과 안개 암초가 뭔지 알아봐요</small></a>
+      <a href="#report"><b>개척 현황판</b><small>좋아하는 것, 잘하는 것 정리</small></a>
+      <a href="#harbor"><b>세 개의 항구</b><small>프로그램 추천과 친구 모임</small></a>
+      <a href="#family"><b>보호자 안내</b><small>선장 말고 등대지기가 되어 주세요</small></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WRITE ============ -->
+<section data-view="write" hidden>
+  <div class="wrap">
+    <div class="vhead"><h1>오늘의 한 줄</h1><p>쓰고, 땅을 고르면 그 땅의 타일을 받아요.</p></div>
+
+    <section class="board" id="composerBoard">
+      <span class="ribbon">경험 쓰기</span>
+      <div class="composer">
+        <label for="entry">오늘 마음이 움직인 순간</label>
+        <textarea id="entry" maxlength="200" placeholder="예) 동아리에서 포스터를 만들었는데 선생님이 색감이 좋다고 해 주셨어."></textarea>
+        <label style="margin-top:14px">어떤 땅의 타일을 받을까? (여러 개 가능)</label>
+        <div class="hexgrid" id="demoHex"></div>
+        <div class="row">
+          <span class="hint" id="count">0 / 200자</span>
+          <button class="btn" id="save" type="button">타일 받기</button>
+        </div>
+      </div>
+      <p class="hint" style="text-align:center;margin-top:12px">땅 이름이 헷갈리면 <a class="link" href="#guide">타일 도감</a></p>
+    </section>
+
+    <section class="board" id="rewardBoard" hidden>
+      <span class="ribbon">타일 획득!</span>
+      <div class="reward">
+        <h2 id="rewardTitle">타일 2개를 벌었어요</h2>
+        <div class="loot" id="loot"></div>
+        <div class="btns">
+          <a class="btn" href="#island" id="goPlace">내 섬에 놓인 것 보기</a>
+          <button class="btn gold" type="button" id="again">한 줄 더 쓰기</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="board" id="journal">
+      <span class="ribbon">나의 기록장</span>
+      <div class="filters" id="filters" aria-label="땅별로 기록 보기"></div>
+      <ul class="log" id="log"></ul>
+      <div class="center"><button class="link" id="toggleSamples" type="button"></button></div>
+    </section>
+  </div>
+</section>
+
+<!-- ============ ISLAND ============ -->
+<section data-view="island" hidden>
+  <div class="wrap">
+    <div class="vhead"><h1>나의 이키섬</h1><p>타일 하나가 기록 하나. 타일을 누르면 그날의 기록이 열려요.</p></div>
+    <div class="wallet" id="wallet" aria-label="모은 타일"></div>
+    <div class="mapwrap" id="mapwrap">
+      <svg id="map" role="img" aria-label="나의 이키섬 지도. 끌어서 움직이고, 확대 축소할 수 있어요."></svg>
+      <div class="levelbadge" id="level"></div>
+      <div class="zoom">
+        <button type="button" id="zin" aria-label="확대">+</button>
+        <button type="button" id="zout" aria-label="축소">−</button>
+        <button type="button" id="zfit" aria-label="섬 전체 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v2.5H5.5V10H3zm11 0h7v7h-2.5V5.5H14zM3 14h2.5v4.5H10V21H3zm15.5 0H21v7h-7v-2.5h4.5z"/></svg></button>
+      </div>
+      <div class="maphint">끌어서 이동 · 두 손가락으로 확대</div>
+    </div>
+    <div class="center" style="margin-top:22px"><a class="btn" href="#write">타일 더 벌기</a></div>
+  </div>
+</section>
+
+<!-- ============ REPORT ============ -->
+<section data-view="report" hidden>
+  <div class="wrap">
+    <div class="vhead"><h1>개척 현황판</h1><p>빈 땅은 '부족한 점'이 아니라 '아직 가 보지 않은 곳'이에요.</p></div>
+    <section class="board">
+      <span class="ribbon" id="repRibbon">모은 타일</span>
+      <div class="res" id="res"></div>
+      <div class="scroll" id="suggLove"></div>
+      <div class="scroll" id="suggGood"></div>
+      <div class="scroll" id="suggMixed"></div>
+      <div class="scroll" id="suggNone"></div>
+      <div class="scroll" id="suggNext"></div>
+      <div class="center"><button class="btn gold" id="openOverview" type="button">나의 이키섬 지도 한눈에 보기</button></div>
+    </section>
+  </div>
+</section>
+
+<!-- ============ HARBOR ============ -->
+<section data-view="harbor" hidden>
+  <div class="wrap">
+    <div class="vhead"><h1>세 개의 항구</h1><p>혼자 모은 타일이 다음 경험으로 이어지도록.</p></div>
+    <section class="board">
+      <span class="ribbon">배 띄우기</span>
+      <div class="ports">
+        <div class="port"><div class="anchor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 1 1 5.83V10h3v2h-3v7.9A7 7 0 0 0 19 14h-2l3-4 3 4h-2a9 9 0 0 1-18 0H1l3-4 3 4H5a7 7 0 0 0 6 5.9V12H8v-2h3V7.83A3 3 0 0 1 12 2zm0 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg></div><div><h3>우정 항구 · 보여 주기</h3><p>'한눈에 보기' 화면을 캡처하거나 이미지로 저장해 부모님, 선생님, 친구에게 보여 줄 수 있어요. 무엇을 보여 줄지는 내가 골라요.</p></div></div>
+        <div class="port"><div class="anchor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 1 1 5.83V10h3v2h-3v7.9A7 7 0 0 0 19 14h-2l3-4 3 4h-2a9 9 0 0 1-18 0H1l3-4 3 4H5a7 7 0 0 0 6 5.9V12H8v-2h3V7.83A3 3 0 0 1 12 2zm0 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg></div><div><h3>탐험 항구 · 프로그램 추천</h3><p>많이 모은 타일과 기록 속 키워드로 서울청소년몽땅, 서울런 같은 공공 청소년 프로그램 정보를 찾아 제안해요.</p><div class="chips"><span class="chip">무대·조명 체험</span><span class="chip">또래상담 교육</span><span class="chip">청소년 기획단</span></div></div></div>
+        <div class="port"><div class="anchor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 1 1 5.83V10h3v2h-3v7.9A7 7 0 0 0 19 14h-2l3-4 3 4h-2a9 9 0 0 1-18 0H1l3-4 3 4H5a7 7 0 0 0 6 5.9V12H8v-2h3V7.83A3 3 0 0 1 12 2zm0 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg></div><div><h3>모임 항구 · 비슷한 섬 친구들</h3><p>섬 모양이 닮은 친구들과 익명 닉네임으로 이야기해요. 청소년지도사가 함께 지켜봐요.</p><div class="chips"><span class="chip">#빛과무대탐험대</span><span class="chip">#들어주는사람들</span><span class="chip">#만드는손</span></div></div></div>
+      </div>
+    </section>
+    <section class="board">
+      <span class="ribbon">유리병 편지 알림</span>
+      <h2>잊을 만하면 떠내려와요</h2>
+      <p class="lead">시간과 횟수는 내가 정하고, 시험 기간엔 '항구에 정박'으로 쉬어요.</p>
+      <div class="letters" id="letters"></div>
+    </section>
+  </div>
+</section>
+
+<!-- ============ GUIDE ============ -->
+<section data-view="guide" hidden>
+  <div class="wrap">
+    <div class="vhead"><h1>타일 도감</h1><p>이키가이(生き甲斐), '살아갈 보람'을 섬의 지형으로 옮겼어요.</p></div>
+    <section class="board">
+      <span class="ribbon">8개의 땅 + 1개의 바다</span>
+      <p class="group-title" style="margin-top:0">기본 땅 4개</p>
+      <div class="legend" id="legendBase"></div>
+      <p class="group-title">땅이 맞닿은 곳 4개</p>
+      <div class="legend" id="legendMix"></div>
+      <p class="group-title">섬 밖의 바다</p>
+      <div class="legend" id="legendNone"></div>
+      <div class="center"><a class="btn" href="#write">한 줄 쓰러 가기</a></div>
+    </section>
+  </div>
+</section>
+
+<!-- ============ FAMILY ============ -->
+<section data-view="family" hidden>
+  <div class="wrap">
+    <div class="vhead"><h1>보호자께</h1><p>아이의 기록은 아이가 보여 준 것만 볼 수 있어요.</p></div>
+    <section class="board">
+      <span class="ribbon">등대지기 안내</span>
+      <h2>선장 말고 등대지기가 되어 주세요</h2>
+      <div class="lighthouse">
+        <svg viewBox="0 0 70 110" aria-hidden="true"><path d="M8 18 35 6 62 18z" fill="#D9442A"/><path d="M35 18 70 4v28z" fill="#F4BB2E" opacity=".55"/><rect x="24" y="18" width="22" height="14" fill="#F4BB2E" stroke="#3A2410" stroke-width="2"/><path d="M22 32h26l6 66H16z" fill="#fff" stroke="#3A2410" stroke-width="2"/><path d="M20.5 52h29l1.3 14H19.2zM18.6 78h32.8l1.2 12H17.4z" fill="#D9442A"/><path d="M4 98h62v8H4z" fill="#93602F"/></svg>
+        <p>배를 대신 몰지 않고, 아이가 스스로 항로를 찾도록 불을 밝혀 주는 사람.</p>
+      </div>
+      <p class="lead" style="text-align:left;margin-top:14px">"그래서 뭐가 되고 싶은데?" 대신 건넬 수 있는 질문이에요.</p>
+      <div class="qcards">
+        <div class="qcard">요즘 시간 가는 줄 모르고 했던 일은 뭐였어?</div>
+        <div class="qcard">누가 고맙다고 했을 때 기분 좋았던 적 있어?</div>
+        <div class="qcard">좋았는데 조금 안 맞았던 건, 어떤 부분이 안 맞았어?</div>
+      </div>
+    </section>
+  </div>
+</section>
+</main>
+
+<footer>이키섬 · 청소년과 가족을 위한 기록형 진로 탐색 앱 (기획 단계 소개 페이지)</footer>
+
+<nav class="tabbar" aria-label="화면 이동">
+  <div class="in">
+    <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>홈</a>
+    <a href="#write" data-tab="write"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.3V21h3.7L17.8 9.9l-3.7-3.7zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.7 3.7z"/></svg>기록</a>
+    <a href="#island" data-tab="island"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1.5 21,6.75 21,17.25 12,22.5 3,17.25 3,6.75"/></svg>내 섬</a>
+    <a href="#report" data-tab="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z"/></svg>현황판</a>
+    <a href="#harbor" data-tab="harbor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 1 1 5.83V10h3v2h-3v7.9A7 7 0 0 0 19 14h-2l3-4 3 4h-2a9 9 0 0 1-18 0H1l3-4 3 4H5a7 7 0 0 0 6 5.9V12H8v-2h3V7.83A3 3 0 0 1 12 2zm0 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>항구</a>
+  </div>
+</nav>
+
+<div class="scrim" id="recScrim" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="recTitle">
+    <div class="head"><h3 id="recTitle">이 타일의 기록</h3><button class="x" type="button" data-close aria-label="닫기">✕</button></div>
+    <div class="rec" id="recBody"></div>
+    <div class="btns">
+      <button class="btn" type="button" id="recGo">기록장에서 보기</button>
+      <button class="btn gold" type="button" id="recLand">이 땅 기록 모두 보기</button>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="ovScrim" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+    <div class="head"><h3 id="ovTitle">나의 이키섬 지도</h3><button class="x" type="button" data-close aria-label="닫기">✕</button></div>
+    <div class="ovmap"><svg id="ovMap" role="img" aria-label="섬 전체 모습"></svg></div>
+    <div class="wallet" id="ovWallet" style="margin-top:10px"></div>
+    <div id="ovSumm"></div>
+    <p class="ovnote">이 화면은 내 휴대폰 안에서 바로 만들어져요. 캡처해서 보여 주고 싶은 사람에게 보여 주세요.</p>
+  </div>
+</div>
+
+<script>
+/* ---------- tiles ---------- */
+const ICON={
+  flower:'<circle cx="12" cy="6.5" r="3.3"/><circle cx="17.3" cy="10.4" r="3.3"/><circle cx="15.3" cy="16.6" r="3.3"/><circle cx="8.7" cy="16.6" r="3.3"/><circle cx="6.7" cy="10.4" r="3.3"/><circle cx="12" cy="12" r="2.3" fill="#F4BB2E"/>',
+  wheat:'<rect x="11.2" y="7" width="1.6" height="16" rx=".8"/><ellipse cx="12" cy="4.5" rx="1.9" ry="3.2"/><ellipse cx="8.8" cy="9" rx="1.7" ry="3" transform="rotate(-35 8.8 9)"/><ellipse cx="15.2" cy="9" rx="1.7" ry="3" transform="rotate(35 15.2 9)"/><ellipse cx="8.8" cy="14.3" rx="1.7" ry="3" transform="rotate(-35 8.8 14.3)"/><ellipse cx="15.2" cy="14.3" rx="1.7" ry="3" transform="rotate(35 15.2 14.3)"/>',
+  tree:'<path d="M12 1 4 12h4.2L5 17.5h14L15.8 12H20z"/><rect x="10.7" y="17" width="2.6" height="5.5" rx=".6"/>',
+  mountain:'<path d="M1 21.5 8.8 6.5l4.4 7 3-4.2 6.8 12.2z"/>',
+  flame:'<path d="M12 1.5c1.2 4.5 6.5 6.5 6.5 12.6a6.5 6.5 0 0 1-13 0c0-3.3 2-5.5 3.3-6.6 0 2.3 1 3.4 2.2 3.4 0-3.3-.2-6.4 1-9.4z"/>',
+  sheep:'<circle cx="9" cy="10.5" r="4"/><circle cx="14.2" cy="9.6" r="4.2"/><circle cx="16.8" cy="13.3" r="3.6"/><circle cx="10" cy="14.4" r="3.8"/><rect x="8.8" y="16.5" width="2" height="5" rx=".8"/><rect x="14.4" y="16.5" width="2" height="5" rx=".8"/>',
+  wave:'<path d="M1 9.5c2.7-3.2 5.3-3.2 8 0s5.3 3.2 8 0 4.3-2.4 6-1.2v3.4c-1.7-1.2-3.3-.8-6 1.2s-5.3 3.2-8 0-5.3-3.2-8 0zM1 16.5c2.7-3.2 5.3-3.2 8 0s5.3 3.2 8 0 4.3-2.4 6-1.2v3.4c-1.7-1.2-3.3-.8-6 1.2s-5.3 3.2-8 0-5.3-3.2-8 0z"/>',
+  brick:'<rect x="1.5" y="3.5" width="9.5" height="5" rx=".8"/><rect x="12.5" y="3.5" width="10" height="5" rx=".8"/><rect x="1.5" y="10" width="4.5" height="5" rx=".8"/><rect x="7.5" y="10" width="9.5" height="5" rx=".8"/><rect x="18.5" y="10" width="4" height="5" rx=".8"/><rect x="1.5" y="16.5" width="9.5" height="5" rx=".8"/><rect x="12.5" y="16.5" width="10" height="5" rx=".8"/>',
+  rock:'<path d="M2 20 5.5 12 10 8.5l5.5 1.2 4.3 4.6L22 20z"/><path d="M3 5h7M14 3.5h7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>',
+};
+const svgIcon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+/* dir: 섬에서 이 땅이 자라는 방향(도). 이키가이 벤다이어그램 배치를 따름 */
+const TILES=[
+  {id:'love',name:'좋아하는 일',short:'좋아함',land:'꽃밭',icon:'flower',hex:'#E5607A',dir:-90,base:true,desc:'하고 있으면 신나고 시간 가는 줄 모르는 일'},
+  {id:'mission',name:'사명',short:'사명',land:'목초지',icon:'sheep',hex:'#8CBF3F',dir:-45,desc:'좋아함 + 세상 필요. 좋아하면서 세상에도 필요한 일'},
+  {id:'world',name:'세상이 필요로 하는 일',short:'세상필요',land:'숲',icon:'tree',hex:'#3C8A3B',dir:0,base:true,desc:'누군가에게 도움이 되고 보람을 느낀 일'},
+  {id:'vocation',name:'천직',short:'천직',land:'호수',icon:'wave',hex:'#2FA3A8',dir:45,desc:'세상 필요 + 보상. 필요하고 보상도 따르는 일'},
+  {id:'paid',name:'보상받을 수 있는 일',short:'보상',land:'광산',icon:'mountain',hex:'#7F8C99',dir:90,base:true,desc:'누군가 대가를 주고 싶어 할 만한 일'},
+  {id:'profession',name:'전문성',short:'전문성',land:'벽돌 언덕',icon:'brick',hex:'#BC5A34',dir:135,desc:'잘함 + 보상. 잘하면서 보상도 받을 수 있는 일'},
+  {id:'good',name:'잘하는 일',short:'잘함',land:'밀밭',icon:'wheat',hex:'#E9B71E',dir:180,base:true,desc:'칭찬받았거나 남보다 수월하게 해낸 일'},
+  {id:'passion',name:'열정',short:'열정',land:'화산',icon:'flame',hex:'#EC7424',dir:-135,desc:'좋아함 + 잘함. 좋아하면서 잘하기도 하는 일'},
+];
+const ORDER=['love','good','world','paid','passion','mission','vocation','profession'];
+const TILES_ORD=ORDER.map(id=>TILES.find(t=>t.id===id));
+const NONE={id:'none',name:'안 맞았던 점',short:'안 맞았던 점',land:'안개 암초',icon:'rock',hex:'#9BA9B0',desc:'싫었거나 어려웠거나 나랑 안 맞았던 부분. 다른 땅과 함께 고르면 "좋지만 고민되는 경험", 혼자 고르면 "전부 별로였던 경험"이 돼요. 섬과 떨어진 바다에 암초로 쌓여요.'};
+const ALL=TILES_ORD.concat(NONE);
+const byId=Object.fromEntries(ALL.map(t=>[t.id,t]));
+const C=id=>`var(--t-${id})`;
+
+/* ---------- records ---------- */
+const SAMPLES=[
+  ['2026-10-12','체육대회 반티 디자인을 내가 맡았는데 다들 예쁘다고 해서 엄청 뿌듯했어.',['good','love','passion']],
+  ['2026-10-15','조별과제 역할 나누는 걸 내가 정리했는데 생각보다 깔끔하게 끝났어.',['good','profession']],
+  ['2026-10-19','동네 도서관에서 초등학생 숙제 봐주는 봉사를 했어. 고맙다는 말에 하루 종일 기분 좋았어.',['world','mission']],
+  ['2026-10-24','유튜브로 공연 조명 디자이너 인터뷰를 봤는데 시간 가는 줄 몰랐어.',['love']],
+  ['2026-10-30','편의점 알바 면접 봤는데 계산 실수할까 봐 너무 긴장됐어. 나랑은 안 맞는 듯.',['none']],
+  ['2026-11-02','친구 생일 축하 영상을 편집해 줬는데 친구가 울었어. 나 편집 좀 하는 듯?',['good','love','passion']],
+  ['2026-11-07','연극 동아리 발표회에서 너무 떨려서 대사를 까먹었어. 그래도 리허설 때 조명 맞추는 건 진짜 재밌었어.',['love','none']],
+  ['2026-11-09','엄마랑 연극을 보러 갔는데, 무대 위에 아무것도 없이 조명만으로 어떤 공간에 와 있는 것처럼 느끼게 만드는 연출에 너무 놀라고 감동했어! 나도 조명이나 무대를 만드는 일을 해 보면 어떨까?',['love','passion']],
+  ['2026-11-12','학교 축제 부스에서 직접 만든 스티커를 팔았는데 완판! 내가 만든 걸로 돈을 버는 게 신기했어.',['paid','profession','love']],
+  ['2026-11-15','코딩 방과후 수업을 3주 들어 봤는데, 오래 앉아서 오류 찾는 게 너무 답답했어. 나는 사람이랑 직접 만나는 쪽이 더 맞나 봐.',['none']],
+  ['2026-11-18','환경 동아리에서 분리배출 캠페인 포스터를 붙였는데 사람들이 진짜 따라 해서 놀랐어.',['world','mission','vocation']],
+  ['2026-11-20','오늘 친구가 고민을 털어놨는데, 나와 대화하고 위로받는 친구를 보며 큰 보람을 느꼈어.',['world','love','mission']],
+].map((s,i)=>({id:'s'+i,date:s[0],text:s[1],tiles:s[2],sample:true}));
+
+const KEY='ikiseom-records-v2', KEY_HIDE='ikiseom-hide-samples';
+let mine=[], hideSamples=false;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(s))mine=s;}catch(e){}
+try{hideSamples=localStorage.getItem(KEY_HIDE)==='1';}catch(e){}
+const records=()=>(hideSamples?[]:SAMPLES).concat(mine);
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(mine));localStorage.setItem(KEY_HIDE,hideSamples?'1':'0');}catch(e){}}
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const fmtDate=s=>{const [y,m,d]=s.split('-').map(Number);return `${m}월 ${d}일`;};
+const esc=s=>s.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const snippet=s=>s.length>34?s.slice(0,34)+'…':s;
+function counts(recs){const c=Object.fromEntries(ALL.map(t=>[t.id,0]));recs.forEach(r=>r.tiles.forEach(t=>{if(t in c)c[t]++;}));return c;}
+
+/* ---------- island layout: 타일 1개 = 육각 1칸. 집에서 시작해 각 땅의 방향으로 이어 붙음 ---------- */
+const SQ3=Math.sqrt(3);
+const NB=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
+const px=(q,r)=>[SQ3*(q+r/2),1.5*r];
+function axialRound(x,y){const q=(SQ3/3*x-y/3),r=2/3*y;let cx=q,cz=r,cy=-cx-cz;let rx=Math.round(cx),ry=Math.round(cy),rz=Math.round(cz);const dx=Math.abs(rx-cx),dy=Math.abs(ry-cy),dz=Math.abs(rz-cz);if(dx>dy&&dx>dz)rx=-ry-rz;else if(dy<=dz)rz=-rx-ry;return [rx,rz];}
+function layout(recs){
+  const occ=new Map(); const cells=[{q:0,r:0,land:'home'}]; occ.set('0,0',cells[0]);
+  const D=2.4*SQ3;
+  const anchor=Object.fromEntries(TILES.map(t=>[t.id,[Math.cos(t.dir*Math.PI/180)*D,Math.sin(t.dir*Math.PI/180)*D]]));
+  const land=[],fog=[];
+  recs.forEach((rec,ri)=>rec.tiles.forEach(t=>(t==='none'?fog:land).push({land:t,ri})));
+  const frontier=src=>{const out=[];const seen=new Set();src.forEach(c=>NB.forEach(([dq,dr])=>{const q=c.q+dq,r=c.r+dr,k=q+','+r;if(!occ.has(k)&&!seen.has(k)){seen.add(k);out.push([q,r]);}}));return out;};
+  const landCells=[cells[0]];
+  land.forEach(it=>{
+    const [ax,ay]=anchor[it.land];let best=null,bd=1e9;
+    frontier(landCells).forEach(([q,r])=>{const [x,y]=px(q,r);const d=Math.hypot(x-ax,y-ay)+0.15*Math.hypot(x,y);if(d<bd-1e-9){bd=d;best=[q,r];}});
+    const cell={q:best[0],r:best[1],land:it.land,ri:it.ri};cells.push(cell);landCells.push(cell);occ.set(best.join(','),cell);
+  });
+  if(fog.length){
+    let maxR=0;landCells.forEach(c=>{const [x,y]=px(c.q,c.r);maxR=Math.max(maxR,Math.hypot(x,y));});
+    const a=62*Math.PI/180, sx=Math.cos(a)*(maxR+2.6), sy=Math.sin(a)*(maxR+2.6);
+    const fogCells=[];
+    fog.forEach((it,i)=>{
+      let best;
+      if(i===0){best=axialRound(sx,sy);}
+      else{let bd=1e9;frontier(fogCells).forEach(([q,r])=>{const [x,y]=px(q,r);const d=Math.hypot(x-sx,y-sy);if(d<bd-1e-9){bd=d;best=[q,r];}});}
+      const cell={q:best[0],r:best[1],land:'none',ri:it.ri};cells.push(cell);fogCells.push(cell);occ.set(best.join(','),cell);
+    });
+  }
+  return cells;
+}
+
+/* ---------- island render ---------- */
+const S=30;
+function hexPts(cx,cy,r){let p=[];for(let i=0;i<6;i++){const a=Math.PI/180*(60*i-90);p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1));}return p.join(' ');}
+function drawIsland(svg,recs,opt={}){
+  const cells=layout(recs);
+  let coast='',tiles='',minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
+  cells.forEach((c,i)=>{
+    const [ux,uy]=px(c.q,c.r);const x=ux*S,y=uy*S;
+    minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);
+    coast+=`<polygon points="${hexPts(x,y,S*1.2)}" fill="${c.land==='none'?'#D9D2B8':'#F1D592'}"/>`;
+    if(c.land==='home'){
+      tiles+=`<g><polygon points="${hexPts(x,y,S*.97)}" fill="#F7E8C4" stroke="#5C3815" stroke-width="2"/><path d="M${x-11} ${y+10}h22v-12l-11-9-11 9z" fill="#D9442A" stroke="#5C3815" stroke-width="1.8"/><rect x="${x-3.5}" y="${y+2}" width="7" height="8" fill="#5C3815"/></g>`;
+      return;
+    }
+    const t=byId[c.land], s=S*.95;
+    const isNew=opt.fresh&&opt.fresh.has(c.ri);
+    const attrs=opt.interactive?` class="tile${isNew?' pop':''}" data-ri="${c.ri}" tabindex="0" role="button" aria-label="${t.land} 타일, ${fmtDate(recs[c.ri].date)} 기록"`:'';
+    tiles+=`<g${attrs}${isNew?` style="animation-delay:${(opt.delay=(opt.delay||0)+.12)}s"`:''}><polygon points="${hexPts(x,y,S*.97)}" fill="${t.hex}" stroke="#5C3815" stroke-width="2"/><g transform="translate(${x-s/2*0.6},${y-s/2*0.6}) scale(${s*0.6/24})" fill="rgba(255,255,255,.92)" color="rgba(255,255,255,.92)">${ICON[t.icon]}</g></g>`;
+  });
+  svg.innerHTML=`<g>${coast}</g><g>${tiles}</g>`;
+  const m=S*2;
+  return {x:minX-m,y:minY-m,w:maxX-minX+2*m,h:maxY-minY+2*m,cells};
+}
+function setStaticView(svg,b){svg.setAttribute('viewBox',`${b.x} ${b.y} ${b.w} ${b.h}`);}
+
+/* ---------- interactive map (pan / zoom / tap) ---------- */
+const map=document.getElementById('map');
+let view={x:0,y:0,w:400,h:400},bounds=null,fresh=null;
+function applyView(){map.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`);}
+function fit(){
+  const cw=map.clientWidth||1,ch=map.clientHeight||1,ar=cw/ch;
+  let w=bounds.w,h=bounds.h;
+  if(w/h>ar)h=w/ar;else w=h*ar;
+  w=Math.max(w,S*9);h=w/ar;
+  view={x:bounds.x+bounds.w/2-w/2,y:bounds.y+bounds.h/2-h/2,w,h};applyView();
+}
+function zoomAt(f,px_,py_){
+  const cw=map.clientWidth,ch=map.clientHeight;
+  const maxW=Math.max(bounds.w,bounds.h*cw/ch)*1.8, minW=S*5;
+  const nw=Math.min(maxW,Math.max(minW,view.w*f)), k=nw/view.w;
+  const wx=view.x+px_/cw*view.w, wy=view.y+py_/ch*view.h;
+  view.w=nw;view.h=view.h*k;view.x=wx-px_/cw*view.w;view.y=wy-py_/ch*view.h;applyView();
+}
+function renderMap(){
+  const recs=records();
+  bounds=drawIsland(map,recs,{interactive:true,fresh});
+  fresh=null;
+}
+const ptrs=new Map();let moved=0,downTile=null,lastPinch=0;
+map.addEventListener('pointerdown',e=>{
+  map.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===1){moved=0;const t=e.target.closest('.tile');downTile=t?t.dataset.ri:null;}
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];lastPinch=Math.hypot(a.x-b.x,a.y-b.y);downTile=null;}
+});
+map.addEventListener('pointermove',e=>{
+  if(!ptrs.has(e.pointerId))return;
+  const p=ptrs.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===1){moved+=Math.abs(dx)+Math.abs(dy);view.x-=dx*view.w/map.clientWidth;view.y-=dy*view.h/map.clientHeight;applyView();}
+  else if(ptrs.size===2){
+    const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const r=map.getBoundingClientRect();
+    if(lastPinch)zoomAt(lastPinch/d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);lastPinch=d;moved+=10;
+  }
+});
+const endPtr=e=>{
+  if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);
+  if(ptrs.size===0&&moved<8&&downTile!=null)openRecord(+downTile);
+  if(ptrs.size<2)lastPinch=0;
+};
+map.addEventListener('pointerup',endPtr);map.addEventListener('pointercancel',endPtr);
+map.addEventListener('wheel',e=>{e.preventDefault();const r=map.getBoundingClientRect();zoomAt(e.deltaY>0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top);},{passive:false});
+map.addEventListener('keydown',e=>{const t=e.target.closest('.tile');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openRecord(+t.dataset.ri);}});
+document.getElementById('zin').onclick=()=>zoomAt(1/1.3,map.clientWidth/2,map.clientHeight/2);
+document.getElementById('zout').onclick=()=>zoomAt(1.3,map.clientWidth/2,map.clientHeight/2);
+document.getElementById('zfit').onclick=fit;
+
+/* ---------- record sheet ---------- */
+let sheetRec=null;
+function tagsHTML(r){return `<div class="tags">${r.tiles.map(t=>`<span class="tag" style="--c:${C(t)}">${byId[t].land} · ${byId[t].name}</span>`).join('')}</div>`;}
+function openRecord(ri){
+  const r=records()[ri];if(!r)return;sheetRec=r;
+  document.getElementById('recBody').innerHTML=`<div class="hint">${fmtDate(r.date)}${r.sample?'<span class="ex">예시</span>':''}</div><p>${esc(r.text)}</p>${tagsHTML(r)}`;
+  const first=r.tiles[0];
+  document.getElementById('recLand').textContent=`${byId[first].land} 기록 모두 보기`;
+  openScrim('recScrim');
+}
+document.getElementById('recGo').onclick=()=>{closeScrims();filter='all';pendingRec=sheetRec.id;location.hash='write';};
+document.getElementById('recLand').onclick=()=>{closeScrims();filter=sheetRec.tiles[0];pendingRec=sheetRec.id;location.hash='write';};
+let lastFocus=null;
+function openScrim(id){lastFocus=document.activeElement;const s=document.getElementById(id);s.hidden=false;s.querySelector('[data-close]').focus();}
+function closeScrims(){document.querySelectorAll('.scrim').forEach(s=>s.hidden=true);if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+document.querySelectorAll('.scrim').forEach(s=>{s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))closeScrims();});});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeScrims();});
+
+/* ---------- composer ---------- */
+function hexButtons(el,selected){
+  el.innerHTML='';const btns=[];
+  const sync=()=>btns.forEach(b=>b.setAttribute('aria-pressed',selected.has(b.dataset.id)?'true':'false'));
+  const toggle=id=>{selected.has(id)?selected.delete(id):selected.add(id);sync();};
+  TILES_ORD.forEach(t=>{
+    const b=document.createElement('button');b.type='button';b.className='hx';b.dataset.id=t.id;b.style.setProperty('--c',C(t.id));
+    b.setAttribute('aria-label',`${t.land} 타일 (${t.name})`);b.innerHTML=`<span>${svgIcon(t.icon)}${t.short}</span>`;
+    b.addEventListener('click',()=>toggle(t.id));el.appendChild(b);btns.push(b);
+  });
+  const n=document.createElement('button');n.type='button';n.className='hx-none';n.dataset.id='none';
+  n.innerHTML=`${svgIcon('rock')}안 맞았던 점도 있어 <small>· 함께 눌러도 돼요</small>`;
+  n.addEventListener('click',()=>toggle('none'));el.appendChild(n);btns.push(n);sync();
+}
+const pick=new Set(),entry=document.getElementById('entry');
+hexButtons(document.getElementById('demoHex'),pick);
+entry.addEventListener('input',()=>{document.getElementById('count').textContent=entry.value.length+' / 200자';});
+document.getElementById('save').addEventListener('click',()=>{
+  const text=entry.value.trim(),hint=document.getElementById('count');
+  if(!text){hint.textContent='한 줄을 먼저 적어 주세요.';entry.focus();return;}
+  if(!pick.size){hint.textContent='받을 땅을 하나 이상 골라 주세요.';return;}
+  const tiles=ALL.map(t=>t.id).filter(id=>pick.has(id));
+  mine.push({id:'m'+Date.now(),date:todayStr(),text,tiles});persist();
+  fresh=new Set([records().length-1]);
+  entry.value='';pick.clear();hexButtons(document.getElementById('demoHex'),pick);hint.textContent='0 / 200자';
+  document.getElementById('rewardTitle').textContent=`타일 ${tiles.length}개를 벌었어요!`;
+  document.getElementById('loot').innerHTML=tiles.map((id,i)=>`<div class="item" style="--c:${C(id)};animation-delay:${i*.12}s"><div class="hexi">${svgIcon(byId[id].icon)}</div>${byId[id].land} +1</div>`).join('');
+  document.getElementById('composerBoard').hidden=true;document.getElementById('rewardBoard').hidden=false;
+  updatePurse(true);renderJournal();renderReport();
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('again').onclick=()=>{document.getElementById('rewardBoard').hidden=true;document.getElementById('composerBoard').hidden=false;entry.focus();};
+document.getElementById('goPlace').addEventListener('click',()=>{setTimeout(()=>{document.getElementById('rewardBoard').hidden=true;document.getElementById('composerBoard').hidden=false;},300);});
+
+/* ---------- journal ---------- */
+let filter='all',pendingRec=null;
+function renderJournal(){
+  const recs=records(),c=counts(recs);
+  document.getElementById('filters').innerHTML=[`<button type="button" data-f="all" aria-pressed="${filter==='all'}">전체 ${recs.length}</button>`]
+    .concat(ALL.map(t=>`<button type="button" data-f="${t.id}" aria-pressed="${filter===t.id}">${t.land} ${c[t.id]}</button>`)).join('');
+  const list=recs.map((r,i)=>({r,i})).filter(o=>filter==='all'||o.r.tiles.includes(filter)).reverse();
+  document.getElementById('log').innerHTML=list.length?list.map(({r})=>`<li id="rec-${r.id}"><div class="date">${fmtDate(r.date)}${r.sample?'<span class="ex">예시</span>':''}</div>${esc(r.text)}${tagsHTML(r)}</li>`).join(''):'<li class="empty-note">아직 이 땅의 기록이 없어요.</li>';
+  document.getElementById('toggleSamples').textContent=hideSamples?'예시 기록 다시 보기':'예시 기록 숨기고 내 기록만 보기';
+}
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;renderJournal();});
+document.getElementById('toggleSamples').onclick=()=>{hideSamples=!hideSamples;persist();filter='all';renderAll();};
+
+/* ---------- wallet / purse / level ---------- */
+function walletHTML(c){return ALL.map(t=>`<div class="coin" style="--c:${C(t.id)}"><span class="hexi">${svgIcon(t.icon)}</span>${t.land}<b>${c[t.id]}</b></div>`).join('');}
+const LEVELS=[[0,'빈 모래톱'],[6,'작은 모래섬'],[16,'마을이 생긴 섬'],[31,'탐험가의 섬'],[51,'넓은 대륙']];
+function levelOf(n){let cur=LEVELS[0],next=null;LEVELS.forEach((l,i)=>{if(n>=l[0]){cur=l;next=LEVELS[i+1]||null;}});return {name:cur[1],next};}
+function updatePurse(bump){
+  const recs=records(),c=counts(recs),landN=TILES.reduce((a,t)=>a+c[t.id],0),all=landN+c.none;
+  document.getElementById('purse').textContent=all;
+  if(bump){const p=document.getElementById('purseLink');p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump');}
+  const lv=levelOf(landN);
+  document.getElementById('level').innerHTML=`<b>${lv.name}</b>땅 ${landN}칸${lv.next?` · ${lv.next[0]-landN}칸 더 모으면 '${lv.next[1]}'`:''}`;
+  document.getElementById('wallet').innerHTML=walletHTML(c);
+}
+
+/* ---------- report ---------- */
+const PROGRAMS=[
+  {k:/무대|조명|연극|공연|뮤지컬|연출/,p:'공연예술·무대기술 체험'},
+  {k:/친구|고민|위로|상담|봐주/,p:'또래상담·청소년 리더십 활동'},
+  {k:/그림|포스터|디자인|스티커|반티/,p:'디자인·메이커 워크숍'},
+  {k:/영상|편집|유튜브/,p:'영상 제작·미디어 교육'},
+  {k:/환경|분리배출|기후|봉사/,p:'환경·봉사 프로젝트'},
+];
+function analysis(){
+  const recs=records(),has=ids=>recs.filter(r=>r.tiles.some(t=>ids.includes(t)));
+  return {recs,c:counts(recs),loveR:has(['love','passion','mission']),goodR:has(['good','passion','profession']),
+    mixedR:recs.filter(r=>r.tiles.includes('none')&&r.tiles.length>1),noneR:recs.filter(r=>r.tiles.length===1&&r.tiles[0]==='none')};
+}
+function renderReport(){
+  const {recs,c,loveR,goodR,mixedR,noneR}=analysis();
+  document.getElementById('repRibbon').textContent=`모은 타일 · 기록 ${recs.length}개`;
+  document.getElementById('res').innerHTML=ALL.map(t=>`<div class="card${c[t.id]?'':' empty'}" style="--c:${C(t.id)}"><div class="top2">${svgIcon(t.icon)}</div><b>${c[t.id]}</b><small>${t.land}<br>${t.name}</small></div>`).join('');
+  const li=a=>a.slice(-3).reverse().map(r=>`<li>${esc(snippet(r.text))}</li>`).join('');
+  document.getElementById('suggLove').innerHTML=`<b>내가 좋아하는 것 같아</b>${loveR.length?`<ul>${li(loveR)}</ul>`:'<span class="muted">아직 비어 있어요. 신났던 순간을 적어 볼까?</span>'}`;
+  document.getElementById('suggGood').innerHTML=`<b>내가 잘하는 것 같아</b>${goodR.length?`<ul>${li(goodR)}</ul>`:'<span class="muted">아직 안 가 본 땅이에요. 누가 "잘한다"고 해 준 순간을 떠올려 볼까?</span>'}`;
+  document.getElementById('suggMixed').innerHTML=`<b>좋지만 고민되는 경험</b>${mixedR.length?`<ul>${mixedR.slice(-3).reverse().map(r=>`<li>${esc(snippet(r.text))}</li>`).join('')}</ul><span class="muted" style="font-size:.85rem;display:block;margin-top:4px">좋았던 부분과 안 맞았던 부분을 나눠 보면, 같은 분야 안에서 나에게 맞는 다른 역할이 보이기도 해요.</span>`:'<span class="muted">좋았는데 어딘가 안 맞았던 경험이 있으면 땅과 "안 맞았던 점도 있어"를 같이 골라 봐.</span>'}`;
+  document.getElementById('suggNone').innerHTML=`<b>전부 별로였던 경험</b>${noneR.length?`<ul>${li(noneR)}</ul>`:'<span class="muted">아직 없어요. 해 봤는데 별로였던 경험도 편하게 남겨 줘.</span>'}`;
+  const empty=TILES_ORD.filter(t=>!c[t.id]).map(t=>t.land);
+  const all=recs.map(r=>r.text).join(' ');
+  const progs=[...new Set(PROGRAMS.filter(p=>p.k.test(all)).map(p=>p.p))];
+  document.getElementById('suggNext').innerHTML=`<b>다음 탐험 후보</b>`+(empty.length?`<span class="muted">아직 타일이 없는 땅: ${empty.join(', ')}</span>`:'<span class="muted">8개 땅에 모두 타일이 있어!</span>')+(progs.length?`<ul>${progs.map(p=>`<li>탐험 항구 추천: ${p}</li>`).join('')}</ul>`:'');
+}
+document.getElementById('openOverview').addEventListener('click',()=>{
+  const {recs,c,loveR,goodR,mixedR}=analysis();
+  const svg=document.getElementById('ovMap');setStaticView(svg,drawIsland(svg,recs));
+  document.getElementById('ovWallet').innerHTML=walletHTML(c);
+  const line=(t,a)=>`<div class="scroll" style="margin-top:8px"><b>${t}</b>${a.length?`<ul>${a.slice(-2).reverse().map(r=>`<li>${esc(snippet(r.text))}</li>`).join('')}</ul>`:'<span class="muted">아직 없어요</span>'}</div>`;
+  const landN=TILES.reduce((s,t)=>s+c[t.id],0);
+  document.getElementById('ovTitle').textContent=`나의 이키섬 · ${levelOf(landN).name}`;
+  document.getElementById('ovSumm').innerHTML=line('좋아하는 것',loveR)+line('잘하는 것',goodR)+line('좋지만 고민되는 것',mixedR);
+  openScrim('ovScrim');
+});
+
+/* ---------- static bits ---------- */
+function legend(el,list,wide){el.innerHTML=list.map(t=>`<div class="rcard${wide?' wide':''}" style="--c:${C(t.id)}"><div class="art">${svgIcon(t.icon)}${t.land}</div><div class="body"><b>${t.name}</b><small>${t.desc}</small></div></div>`).join('');}
+legend(document.getElementById('legendBase'),TILES_ORD.filter(t=>t.base));
+legend(document.getElementById('legendMix'),TILES_ORD.filter(t=>!t.base));
+legend(document.getElementById('legendNone'),[NONE],true);
+const BOTTLE='<svg viewBox="0 0 44 44" aria-hidden="true"><rect x="14" y="4" width="8" height="6" rx="1.5" fill="#93602F"/><path d="M13 10h10v6c5 2 7 6 7 11v11a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V27c0-5 2-9 7-11z" fill="#BFE3F5" stroke="#1C5C8F" stroke-width="2"/><rect x="11" y="24" width="14" height="10" rx="1" fill="#F7E8C4" stroke="#93602F"/></svg>';
+document.getElementById('letters').innerHTML=[
+  ['매일 · 밤 9:00','오늘 시간 가는 줄 몰랐던 순간, 있었어? 한 줄 쓰고 타일 하나 받아 가!'],
+  ['일요일 · 저녁 7:00','이번 주에 타일 5개를 모았어. 숲이 2칸 넓어졌네!'],
+  ['매달 1일','지난달 섬이 어떻게 넓어졌는지 개척 현황판에서 확인해 볼까?'],
+].map(([w,p])=>`<div class="letter">${BOTTLE}<div><div class="when">${w}</div><p>${p}</p></div></div>`).join('');
+const heroSvg=document.getElementById('heroMap');setStaticView(heroSvg,drawIsland(heroSvg,SAMPLES));
+
+/* ---------- router ---------- */
+const VIEWS=['home','write','island','report','harbor','guide','family'];
+function route(){
+  let v=location.hash.slice(1);if(!VIEWS.includes(v))v='home';
+  document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
+  document.querySelectorAll('[data-tab]').forEach(a=>{if(a.dataset.tab===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  window.scrollTo(0,0);
+  if(v==='island'){renderMap();requestAnimationFrame(fit);}
+  if(v==='write'){renderJournal();if(pendingRec){const id=pendingRec;pendingRec=null;requestAnimationFrame(()=>{const el=document.getElementById('rec-'+id);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');}});}}
+}
+window.addEventListener('hashchange',route);
+window.addEventListener('resize',()=>{if(location.hash==='#island'&&bounds)fit();});
+
+function renderAll(){updatePurse(false);renderJournal();renderReport();if(location.hash==='#island'){renderMap();fit();}}
+renderAll();route();
+</script>
+
+</body></html>

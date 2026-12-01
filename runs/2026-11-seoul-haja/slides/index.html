@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>청소년·청년 시빅해킹 캠프 — (○○하니까) 내가 만든다 · 2026.11.21 하자센터</title>
+<!--
+  2026년 11월 21일 서울 하자센터 회차에서 실제로 쓴 발표 덱이에요 (26장, 발표자 노트 포함).
+  원래 Claude Slides로 만든 덱을 브라우저에서 열 수 있게 옮겼어요. 슬라이드 내용과 deck.css는 그대로예요.
+  키: → / ← 넘기기 · N 노트 · P 발표자 창 · F 전체 화면 (뷰어: ../../../slides/viewer.js)
+  assets/의 사진·로고는 이 저장소의 라이선스에 포함되지 않아요. (README 참고)
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="deck.css">
+<style>
+  /* ---------- 슬라이드 한 장: 1920 × 1080 (Claude Slides에서 쓰던 크기) ---------- */
+  #deck > section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden; word-break: keep-all; }
+  #deck > section { font-family: 'Pretendard Variable', 'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+  #deck > section aside { display: none; }
+  /* ---------- 뷰어 (슬라이드 바깥) ---------- */
+  html, body { margin: 0; height: 100%; background: #0E0F12; overflow: hidden; }
+  #stage-box { position: fixed; inset: 0; overflow: hidden; }
+  #deck { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  #deck > section:not(.active) { display: none !important; }
+  #hud { position: fixed; right: 16px; bottom: 12px; display: flex; gap: 8px; align-items: center; font: 14px/1 system-ui, sans-serif; color: #9AA0A8; opacity: 0; transition: opacity .2s; }
+  body:hover #hud, body.presenter #hud { opacity: 1; }
+  #hud button { background: #24272D; color: #E6E6E2; border: 0; border-radius: 6px; padding: 6px 10px; font: inherit; cursor: pointer; }
+  #hud .keys { margin-left: 8px; }
+  #notes { display: none; position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; box-sizing: border-box; padding: 20px 28px; background: rgba(14,15,18,.95); color: #F2F2EE; font: 20px/1.6 var(--font); white-space: pre-wrap; word-break: keep-all; }
+  body.show-notes #notes { display: block; }
+  #timer { display: none; }
+
+  /* ---------- 발표자 창 (P 키) ---------- */
+  body.presenter #stage-box { inset: 64px auto 24px 24px; width: calc(58vw - 36px); }
+  body.presenter #notes { display: block; position: fixed; left: 58vw; top: 64px; right: 24px; bottom: 24px; max-height: none; font-size: 24px; background: #1A1C21; border-radius: 12px; }
+  body.presenter #timer { display: block; position: fixed; left: 24px; top: 18px; font: 700 26px/1 system-ui, sans-serif; color: #F2F2EE; }
+  body.presenter #hud { top: 14px; bottom: auto; }
+
+  /* ---------- 인쇄·PDF: 한 장에 슬라이드 하나 ---------- */
+  @media print {
+    @page { size: 1920px 1080px; margin: 0; }
+    html, body { height: auto; overflow: visible; background: none; }
+    #stage-box { position: static; overflow: visible; }
+    #deck { position: static; transform: none !important; height: auto; }
+    #deck > section, #deck > section:not(.active) { position: relative; display: block !important; break-after: page; }
+    #deck > section.content, #deck > section.content:not(.active) { display: flex !important; }
+    #hud, #notes, #timer { display: none !important; }
+    .rise, .swap { animation: none !important; }
+    .swap { opacity: 0; } .swap-first { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<div id="stage-box">
+<main id="deck">
+
+<!-- 1. cover -->
+<section id="cover" class="content" data-transition="fade">
+<p class="eyebrow">청소년·청년 시빅해킹 캠프</p>
+<div class="cover-line">
+<div class="slot">
+<p class="swap swap-first" style="--n:0">○○</p>
+<p class="swap" style="--n:1">좋아</p>
+<p class="swap" style="--n:2">궁금</p>
+<p class="swap" style="--n:3">불편</p>
+<p class="swap" style="--n:4">심심</p>
+<p class="swap" style="--n:5">소중</p>
+<p class="swap" style="--n:6">필요</p>
+<p class="swap" style="--n:7">만만</p>
+<p class="swap" style="--n:8">답답</p>
+<p class="swap" style="--n:9">중요</p>
+</div>
+<h1 class="cover-rest">하니까 내가 만든다</h1>
+</div>
+<p class="cover-date">2026. 11. 21 토 · 하자센터 311호</p>
+<div class="cover-foot">
+<div class="item"><p class="label">주최·주관</p><div class="logos"><img class="logo-cfk" src="assets/logo-cfk.png" alt="코드포코리아"><img class="logo-haja" src="assets/logo-haja.png" alt="하자센터"></div></div>
+<div class="item"><p class="label">후원</p><div class="logos"><img class="logo-nipa" src="assets/logo-nipa.png" alt="정보통신산업진흥원(NIPA)"><img class="logo-openup" src="assets/logo-openup.png" alt="오픈업"></div></div>
+</div>
+<aside>안녕하세요, 오늘 ‘청소년 시빅해킹 캠프’에 와 주셔서 고맙습니다. 저는 코드포코리아의 오거나이저 클루입니다. 옆에 계신 분은 오거나이저 ㄹ입니다. 오늘 캠프 제목은 ‘○○하니까 내가 만든다’입니다. 화면에서 앞부분이 계속 바뀌고 있는데, 좋아하니까, 궁금하니까 등등. 오늘 세 시간 동안 여러분이 채울 자리입니다. 먼저 저희가 누구인지, 시빅해킹이 뭔지 짧게 소개하고 시작하겠습니다.</aside>
+</section>
+
+<!-- 2. safety -->
+<section id="safety" class="split" data-transition="fade">
+<img src="assets/safety-haja.png" alt="하자센터 안전교육 자료 ‘화재대피’. 불이 나면 비상벨 누르기, 지시에 따라 대피하기, 엘리베이터 쓰지 않기, 젖은 수건으로 코와 입을 막고 낮은 자세로 이동하기, 대피 후 인원 확인하기, 안전 판정 전까지 건물에 들어가지 않기. 대피로가 막혔을 때의 행동 요령 네 가지." style="position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:contain;">
+<aside>[하자센터 안전교육 자료예요. 시작하기 전에 짧게 짚고 넘어가요.]
+
+본격적으로 시작하기 전에, 하자센터에서 꼭 알려 달라고 한 안전 안내부터 할게요. 불이 났을 때 이렇게 해요.
+
+1. 불이 난 걸 보면 바로 “불이야!” 외치고 비상벨을 눌러요.
+2. 진행자 안내에 따라 대피로를 통해 정해진 장소로 대피해요.
+3. 엘리베이터는 타지 않아요.
+4. 연기가 많으면 젖은 수건 같은 걸로 코와 입을 막고, 낮은 자세로 움직여요.
+5. 대피한 뒤에는 함께 있던 친구들이 모두 있는지 확인하고 진행자에게 알려 줘요.
+6. 소방서에서 안전하다고 할 때까지 건물에 다시 들어가지 않아요.
+
+대피로가 불길에 막혔다면, 문을 닫고 옷이나 커튼으로 틈새를 막은 뒤 구조를 요청해요. 계단으로 아래층에 내려가되 안 되면 옥상으로 가요. 문을 열기 전에는 손등으로 손잡이가 뜨거운지 먼저 확인하고, 뜨거우면 열지 말고 다른 길을 찾아요. 밖으로 나갈 수 없으면 창문이 있는 방에서 전화나 창문으로 구조를 요청해요.
+
+[오늘 있는 311호에서 가장 가까운 비상구와 모이는 장소를 손으로 가리키며 알려 주세요. 비상구: [ ], 모이는 장소: [ ]]</aside>
+</section>
+
+<!-- 3. civic -->
+<section id="civic" class="content" data-transition="fade">
+<p class="eyebrow">시빅해킹</p>
+<h2 class="title">시빅해킹이란?</h2>
+<div class="cols cols3">
+<div class="col rise" style="--i:0"><p class="label">뜻</p><p class="col-main">시민이<br>디지털 기술로<br>문제를 함께 푸는 것</p></div>
+<div class="col rise" style="--i:1"><p class="label">방법</p><p class="col-main">코딩<br>데이터 공개<br>시각화<br>아카이빙<br>매핑</p></div>
+<div class="col rise" style="--i:2"><p class="label">시빅해커</p><p class="col-main">시빅해킹을 하는<br>시민 누구나</p></div>
+</div>
+<aside>시빅해킹이라는 말, 처음 들어 본 분도 많을텐데요. ‘해킹’이라고 하면 남의 컴퓨터를 해킹하는 걸 떠올리기 쉬운데, 여기서 해킹은 ‘문제를 해결한다’는 뜻입니다. 시빅해킹은 시민들이 디지털 기술을 가지고 우리 사회의 문제를 조금씩 고쳐 나가는 활동입니다. 이런 활동을 하는 사람을 시빅해커라고 부릅니다. 개발자만 하는 일이 아니고, 문제를 찾는 사람, 자료를 모으는 사람, 디자이너, 캠페이너 모두 시빅해커입니다.</aside>
+</section>
+
+<!-- 4. mask -->
+<section id="mask" class="split" data-transition="fade">
+<img class="split-photo" src="assets/mask-phone.jpg" alt="약국 앞에서 마스크 재고 알림 앱을 띄운 휴대폰">
+<div class="split-side">
+<p class="eyebrow">시빅해킹</p>
+<h2 class="title">공적마스크 앱</h2>
+<p class="statement">2020년 봄, 17명이 시작하고<br>약 200명의 시민 해커가<br>함께 만든 공적 마스크 재고 서비스</p>
+<div class="item split-foot">
+<p class="label">재고 공개 뒤 ‘마스크 완판’ 약국</p>
+<p class="value">68% → 86%</p>
+</div>
+</div>
+<aside>대표적인 시빅해킹 사례인데요. 코로나19가 처음 퍼졌을 때 마스크 품절 사태가 심각했죠. 그때 약 200명의 시빅해커가 힘을 보태서 공적 마스크 재고 앱을 만들었습니다.
+마스크앱이 나오고 마스크를 다 판 약국 비율이 늘었습니다. 사람들이 재고가 남은 약국으로 찾아다니면서 완판 약국이 늘었다는 뜻입니다. 그리고 이때 모인 시빅해커들이 이대로 해산을 하기 아깝다며 만든 단체가 코드포코리아입니다.</aside>
+</section>
+
+<!-- 5. cfk -->
+<section id="cfk" class="split" data-transition="fade">
+<img class="split-photo" src="assets/cfk-meetnhack.jpg" alt="밋앤핵에 모여 손을 흔드는 코드포코리아 멤버들">
+<div class="split-side">
+<p class="eyebrow">코드포코리아</p>
+<h2 class="title">우리는 코포코</h2>
+<p class="statement">디지털 기술로 사회 문제를<br>함께 푸는 시빅해커 커뮤니티</p>
+<div class="items-row2 split-foot">
+<div class="item"><p class="label">결성</p><p class="value">2020년</p></div>
+<div class="item"><p class="label">디스코드 멤버 (2026년 11월 현재)</p><p class="value">361명</p></div>
+</div>
+</div>
+<aside>‘코포코’는 디지털 기술로 사회 문제를 함께 푸는 시빅해커들의 커뮤니티고요. 2020년 공적마스크 프로젝트 계기로 만들어졌고, 이번 달 기준 디스코드에 361명이 모여 있습니다. 지금도 다양한 프로젝트를 하고 있고요.</aside>
+</section>
+
+<!-- 6. meetnhack -->
+<section id="meetnhack" class="content" data-transition="fade">
+<p class="eyebrow">코드포코리아</p>
+<h2 class="title">밋앤핵</h2>
+<div class="photo-body">
+<img class="frame" src="assets/meetnhack-group.jpg" alt="밋앤핵 현수막 앞에서 찍은 단체 사진">
+<div class="side-items">
+<div class="item rise" style="--i:0"><p class="label">뜻</p><p class="value">만나서(meet) 함께 푼다(hack)</p></div>
+<div class="item rise" style="--i:1"><p class="label">언제</p><p class="value">두 달에 한 번</p></div>
+<div class="item rise" style="--i:2"><p class="label">무엇을</p><p class="value">피칭, 협업, 토론, 네트워킹</p></div>
+</div>
+</div>
+<aside>코포코 활동의 중심은 ‘밋앤핵’입니다. 만나서(meet) 이야기를 나누고, 함께 문제를 해결(hack)한다는 뜻입니다. 두 달에 한 번씩 모입니다. 새 프로젝트를 피칭하고, 진행 중인 프로젝트를 협업하고, 서로 알아 가는 네트워킹 시간을 가집니다. 보통은 피자를 함께 먹습니다. 여러분도 놀러오세요.</aside>
+</section>
+
+<!-- 7. fto -->
+<section id="fto" class="content" data-transition="fade">
+<p class="eyebrow">코드포코리아</p>
+<div class="title-row">
+<h2 class="title">Facing the Ocean</h2>
+<p class="title-sub">동아시아 시빅해킹 네트워크</p>
+</div>
+<div class="photo-body">
+<img class="frame" src="assets/fto-2026-seoul.jpg" alt="2026 서울 FtO 행사장에 모인 참가자들">
+<div class="side-items">
+<div class="item rise" style="--i:0"><p class="label">2023</p><p class="value">제주</p></div>
+<div class="item rise" style="--i:1"><p class="label">2024</p><p class="value">요코하마, 일본</p></div>
+<div class="item rise" style="--i:2"><p class="label">2025</p><p class="value">가오슝, 대만</p></div>
+<div class="item rise" style="--i:3"><p class="label">2026</p><p class="value">서울</p></div>
+</div>
+</div>
+<aside>그 다음으로 Facing the Ocean, 줄여서 FtO라고 부릅니다. 바다를 마주한다는 뜻인데. 대만의 g0v(거브제로), 일본의 코드포재팬, 그리고 코드포코리아까지 바다를 마주한 세 나라가 함께 열기 때문에 이런 이름을 붙였습니다. 동아시아 시빅해킹 네트워크입니다. 1년에 한 번 모이고요. 2023년 제주, 2024년 요코하마, 2025년 가오슝에 이어 올해 2026년에는 서울에서 이곳 하자센터에서 열렸습니다. FtO에는 재미있는 규칙이 있는데요. 경쟁 없음, 멘토 없음, 우승자 패배자 없음 등입니다.
+코포코는 매년 열리는 FtO 행사에 청년 지원 프로그램을 운영해 왔는데요. 요코하마에서는 8명에게 항공숙박비 지원했고, 가오슝에서도 5명의 학생에게 항공권을 지원했습니다. 시빅해킹 국제교류에 관심이 있으시면, 코드포코리아 활동에 관심을 가져주세요.</aside>
+</section>
+
+<!-- 8. conf -->
+<section id="conf" class="content" data-transition="fade">
+<p class="eyebrow">코드포코리아</p>
+<h2 class="title">시빅테크 컨퍼런스</h2>
+<div class="photo-body">
+<img class="frame" src="assets/conference.jpg" alt="코드포코리아 컨퍼런스 무대 앞에서 찍은 참가자 단체 사진">
+<div class="side-items">
+<div class="item rise" style="--i:0"><p class="label">올해</p><p class="value">11월 27일(금)</p></div>
+<div class="item rise" style="--i:1"><p class="label">시간</p><p class="value">13:00–17:30</p></div>
+<div class="item rise" style="--i:2"><p class="label">장소</p><p class="value">하자센터 999클럽</p></div>
+</div>
+</div>
+<aside>매년 연말에 컨퍼런스를 엽니다. 한 해 동안 코드포코리아 활동과 국내 시빅해킹 프로젝트를 돌아보는 자리입니다. 올해는 바로 다음 주, 11월 27일 금요일 이곳 하자센터에서 열립니다. 그리고 청년 시빅해커를 위해 발표세션을 한 자리 비워놨습니다. 오늘 작업한 결과를 사람들 앞에서 발표하고 싶으신 분은 저에게 말씀해 주세요.</aside>
+</section>
+
+<!-- 9. haja -->
+<section id="haja" class="split" data-transition="fade">
+<p class="hz-eyebrow">하자센터는</p>
+<h2 class="hz-title">하자<span class="hz-q">?</span></h2>
+<p class="hz-text" style="top:157px">하자센터(서울시립청소년미래진로센터)는 1999년 연세대학교가 서울시의 위탁을 받아 설립한 청소년 진로특화시설입니다. <b>‘스스로 미래에 참여하는 청소년 문화’</b>를 만들어 가기 위해 대안적 진로 교육을 기획하고 운영합니다.</p>
+<img class="hz-photo" src="assets/haja-teens.jpg" alt="파란 벽돌 담 위에 나란히 앉아 손을 흔드는 청소년 네 명">
+<p class="hz-key" style="top:711px;">하고 싶은 일</p>
+<div class="hz-link" style="top:735px;"></div>
+<p class="hz-key" style="top:766px;">가치와 문화</p>
+<div class="hz-link" style="top:790px;"></div>
+<p class="hz-key" style="top:821px;">함께 하는 동료</p>
+<div class="hz-link" style="top:845px;"></div>
+<img class="hz-logo" src="assets/logo-haja.png" alt="하자센터 로고">
+<p class="hz-credit">자료: 하자센터 공식 소개</p>
+<aside>캠프를 함께 여는 하자센터를 소개합니다. 지금 우리가 있는 이 건물이고요. 청소년 진로특화시설이고요. ‘스스로 미래에 참여하는 청소년 문화’를 우리 사회에 만들어 가기 위해 대안적인 진로 교육 프로그램을 만들고 있습니다.</aside>
+</section>
+
+<!-- 10. partners -->
+<section id="partners" class="split" data-transition="fade">
+<div class="split-side">
+<p class="eyebrow">오늘의 캠프</p>
+<h2 class="title">청소년·청년<br>시빅해킹 캠프</h2>
+<p class="statement split-foot">세 가치가 맞닿는 곳에서<br>이 캠프를 기획했어요</p>
+</div>
+<div class="venn" style="left:auto;top:50%;right:128px;transform:translateY(-50%)">
+<svg class="venn-svg" aria-label="세 원이 겹친 그림. 코드포코리아, 하자센터, NIPA와 오픈업 센터의 원이 모두 겹치는 가운데에 시빅해킹 캠프가 있다" width="912" height="824" viewBox="0 0 912 824"><defs><clipPath id="vca"><circle cx="306" cy="273" r="265"/></clipPath><clipPath id="vcb"><circle cx="606" cy="273" r="265"/></clipPath></defs><circle cx="306" cy="273" r="265" fill="#16181D" fill-opacity="0.04" stroke="#16181D" stroke-width="2"/><circle cx="606" cy="273" r="265" fill="#16181D" fill-opacity="0.04" stroke="#16181D" stroke-width="2"/><circle cx="456" cy="533" r="265" fill="#16181D" fill-opacity="0.04" stroke="#16181D" stroke-width="2"/><g clip-path="url(#vca)"><g clip-path="url(#vcb)"><circle cx="456" cy="533" r="265" fill="#C5342A" fill-opacity="0.16"/></g></g></svg>
+<div class="venn-label" style="left:96px; top:140px; width:230px;"><img class="vlogo-cfk" src="assets/logo-cfk.png" alt="코드포코리아"><p class="venn-value">디지털 기술로<br>사회 문제 해결</p></div>
+<div class="venn-label" style="width:230px;top:130px;left:633px"><img class="vlogo-haja" src="assets/logo-haja.png" alt="하자센터"><p class="venn-value">스스로 미래에<br>참여하는<br>청소년 문화</p></div>
+<div class="venn-label" style="width:260px;top:598px;left:348px"><div class="venn-logos"><img class="vlogo-nipa" src="assets/logo-nipa.png" alt="정보통신산업진흥원(NIPA)"><img class="vlogo-openup" src="assets/logo-openup.png" alt="오픈업 센터"></div><p class="venn-value">오픈소스 활성화의<br>허브</p></div>
+<p class="venn-core" style="left:356px; top:326px;">시빅해킹<br>캠프</p>
+</div>
+<aside>오늘 캠프는 코드포코리아와 하자센터가 함께 주관하고, 정보통신산업진흥원(NIPA)과 오픈업센터가 후원해 주셨습니다. 이 기관들의 가치가 맞닿는 곳에서 오늘 캠프를 기획했습니다.</aside>
+</section>
+
+<!-- 11. camp -->
+<section id="camp" class="content" data-transition="fade">
+<p class="eyebrow">오늘의 캠프</p>
+<h2 class="title">배우기 → 찾기 → 만들기</h2>
+<div class="cols cols3">
+<div class="col rise" style="--i:0"><p class="label">배우기</p><p class="col-main">코딩 없이<br>AI로 만드는 법</p></div>
+<div class="col rise" style="--i:1"><p class="label">찾기</p><p class="col-main">내가 바꾸고 싶은<br>작은 문제</p></div>
+<div class="col rise" style="--i:2"><p class="label">만들기</p><p class="col-main">기획안<br>발표자료<br>웹사이트</p></div>
+</div>
+<aside>오늘 캠프 제목은 ‘(○○하니까) 내가 만든다’입니다. 세 단계로 진행되고요. 첫째, 배우기. 전문가에게 바이브코딩을 배웁니다. 둘째, 찾기. 일상에서 느낀 불편함, 궁금증, 좋아하는 것에서 ‘바꾸고 싶은’ 작은 문제를 찾습니다. 셋째, 만들기. AI를 활용해서 내 아이디어에 맞는 결과물을 끝까지 만들어 봅니다.</aside>
+</section>
+
+<!-- 12. coc -->
+<section id="coc" class="content" data-transition="fade">
+<p class="eyebrow">시작하기 전에</p>
+<h2 class="title">안전한 캠프를 위한 행동강령</h2>
+<div class="cols cols4">
+<div class="col rise" style="--i:0"><p class="label">편안하게</p><p class="col-main">처음 만난 사람을<br>환영해요</p><p class="col-sub">누군가 이야기하면<br>반응해 주세요</p></div>
+<div class="col rise" style="--i:1"><p class="label">존중</p><p class="col-main">서로 다름을<br>인정해요</p><p class="col-sub">차별과 괴롭힘은<br>허용하지 않아요</p></div>
+<div class="col rise" style="--i:2"><p class="label">안전</p><p class="col-main">욕설 없이,<br>개인정보는 지켜요</p><p class="col-sub">동의 없이 캡처하거나<br>퍼뜨리지 않아요</p></div>
+<div class="col rise" style="--i:3"><p class="label">열린 분위기</p><p class="col-main">실수해도<br>괜찮아요</p><p class="col-sub">비난 대신 같이<br>해결하고 배워요</p></div>
+</div>
+<aside>본격적으로 시작하기 전에, 행동강령을 소개합니다. 코드포코리아 밋앤핵에서도 늘 같은 행동강령을 지키고 있습니다. 첫째, 누군가 이야기를 꺼내면 반응해 주세요. 말 꺼내는 게 생각보다 힘든 일입니다. 둘째, 서로 존중하고 다름을 인정해요. 성별, 나이 기타 등등을 이유로 차별하지 않습니다. 셋째, 욕설이나 비속어는 쓰지 말아 주세요. 그리고 서로의 개인정보를 지켜 주세요. 상대의 동의 없이 촬영하지 않습니다. 넷째, 열린 분위기를 만들어 주세요. 내 의견만이 정답이라고 생각하지 않고 서로의 생각을 귀기울여 듣습니다. 서로 비난하지 말고, 같이 해결하면서 배워요.
+그리고 불편한 일이 있으면 저나 옆에 있는 ㄹ님에게 말씀해 주세요.</aside>
+</section>
+
+<!-- 13. lecture -->
+<section id="lecture" class="content part" data-transition="fade">
+<p class="ghost">01</p>
+<div class="track">
+<div class="seg-on"><p class="seg-label-on">01 배우기</p></div>
+<div class="seg"><p class="seg-label">02 찾기</p></div>
+<div class="seg"><p class="seg-label">03 만들기</p></div>
+</div>
+<div class="part-body">
+<p class="eyebrow">바이브코딩 강의</p>
+<h2 class="big">시간과 토큰을 아끼는<br>효율적인 바이브 코딩</h2>
+<p class="part-by">전기환 · 뉴스타파 데이터저널리스트, 개발자</p>
+</div>
+<aside>자, 이제 첫 번째 단계, 배우기 시간이에요.
+
+코딩 없이 AI와 대화하면서 무언가를 만드는 방법, 요즘 ‘바이브코딩’이라고들 하죠. 뉴스타파에서 데이터저널리스트이자 개발자로 일하는 전기환 님이 알려 주실 거예요. 큰 박수로 맞아 주세요!
+
+[강의가 끝나면 다음 슬라이드 ‘찾기’ 간지로 이어 갑니다.]</aside>
+</section>
+
+<!-- 14. partfind -->
+<section id="partfind" class="content part" data-transition="fade">
+<p class="ghost">02</p>
+<div class="track">
+<div class="seg"><p class="seg-label">01 배우기</p></div>
+<div class="seg-on"><p class="seg-label-on">02 찾기</p></div>
+<div class="seg"><p class="seg-label">03 만들기</p></div>
+</div>
+<div class="part-body">
+<p class="eyebrow">시빅해킹 가이드</p>
+<h2 class="big">내가 바꾸고 싶은<br>작은 문제 찾기</h2>
+<p class="part-by">짝궁과 이야기하며 찾아요 · 30분</p>
+</div>
+<aside>강의 잘 들으셨나요? 이제 두 번째, 찾기 시간이에요. 30분 동안 진행해요.
+
+오늘 배운 걸로 무엇을 만들지 정하려면, 먼저 내가 바꾸고 싶은 문제를 찾아야 해요. 혼자 고민하면 막막하니까, 오늘은 짝궁과 같이 찾을 거예요.
+
+먼저 시빅해킹을 어떻게 시작하는지 5분 안에 짧게 같이 보고, 그다음에 포스트잇을 쓰고 짝궁을 인터뷰하면서 직접 찾아볼게요.
+
+[진행자 메모] 시작 전에 짝궁을 정해 두면 좋아요. 옆자리에 앉은, 오늘 처음 만난 사람과 짝이 돼 주세요. 홀수면 3명이 한 조예요. 포스트잇과 펜을 이때 나눠 줘요.</aside>
+</section>
+
+<!-- 15. find -->
+<section id="find" class="content" data-transition="fade">
+<p class="eyebrow">찾기 · 25분 · 짝궁과 함께</p>
+<h2 class="title">바꾸고 싶은 작은 문제 찾기</h2>
+<div class="cols cols4">
+<div class="col rise" style="--i:0"><p class="label">5분 · 혼자</p><p class="col-main">포스트잇<br>쓰기</p><p class="col-sub">불편한 것, 궁금한 것, 좋아하는 것을 한 장에 하나씩 써요</p></div>
+<div class="col rise" style="--i:1"><p class="label">3분 · 둘이</p><p class="col-main">짝궁과<br>인사하기</p><p class="col-sub">이름과, 오늘 여기 온 이유를 한 줄로 말해요</p></div>
+<div class="col rise" style="--i:2"><p class="label">12분 · 6분씩</p><p class="col-main">서로<br>인터뷰하기</p><p class="col-sub">한 명이 묻고 한 명이 답해요. 6분 뒤에 바꿔요</p></div>
+<div class="col rise" style="--i:3"><p class="label">5분 · 혼자 + 둘이</p><p class="col-main">문장<br>완성하기</p><p class="col-sub">내 문장을 쓰고 짝궁에게 읽어 줘요</p></div>
+</div>
+<p class="statement">목표 : (　　　　　)하니까, 내가 (　　　　　)을/를 만든다</p>
+<aside>[찾기 활동 동안 띄워 두는 화면이에요. 앞의 가이드 슬라이드(시작하기~어떤 방식으로)는 5분 안에 넘기고 이 장으로 와요. 찾기 전체 30분 = 가이드 5분 + 활동 25분.]
+
+[준비물] 포스트잇(1인 10장 이상), 펜. 짝궁은 옆자리 모르는 사람끼리 정해요. 홀수면 3명이 한 조로 하고, 인터뷰에서 한 명은 ‘기록 담당’을 맡게 해요.
+
+① 5분 · 혼자 — “지금부터 5분 동안 포스트잇에 써 볼 거예요. 불편했던 것, 궁금했던 것, 좋아하는 것. 한 장에 하나씩, 단어나 짧은 문장이면 돼요. 정답은 없어요.” 막히는 사람에게는 “오늘 아침부터 지금까지 ‘아 짜증나’ 했던 일 하나”부터 써 보라고 해요. 예시는 앞 슬라이드의 코드포코리아 질문들이에요.
+
+② 3분 · 인사 — “짝궁이랑 이름(부르고 싶은 별명)을 말하고, 오늘 여기 왜 왔는지 한 줄로 이야기해 보세요.” 서로 모르는 사이이므로, 이 3분이 이후 인터뷰의 분위기를 정해요. 진행자가 먼저 자기소개 시범을 보여 주면 좋아요.
+
+③ 12분 · 인터뷰 — 다음 슬라이드로 넘어가요. 6분이 지나면 큰 소리로 “자, 역할 바꿔요!”
+
+④ 5분 · 문장 — 그다음 다음 슬라이드로 넘어가요.
+
+[진행자가 돌아다닐 때] 서로 말이 안 나오는 짝에게는 “포스트잇 중에 제일 쓰기 쉬웠던 건 뭐예요?”부터 물어보게 해요. 조용한 짝을 억지로 말하게 하지는 않아요.
+
+[참고] 이 순서는 d.school의 ‘Gift-giving Project’(짝궁을 인터뷰하며 시작하기)의 흐름을 참고했어요.</aside>
+</section>
+
+<!-- 16. interview -->
+<section id="interview" class="content" data-transition="fade">
+<p class="eyebrow">찾기 · 12분 · 6분씩 번갈아</p>
+<h2 class="title">짝궁 인터뷰, 이렇게 해요</h2>
+<div class="grid g3x2">
+<div class="card rise" style="--i:0"><p class="label">예시 질문 1</p><p class="card-main">언제, 어디서 그런 일이 생겨요?</p></div>
+<div class="card rise" style="--i:1"><p class="label">예시 질문 2</p><p class="card-main">왜 그런 것 같아요?</p></div>
+<div class="card rise" style="--i:2"><p class="label">예시 질문 3</p><p class="card-main">지금은 어떻게 버티고 있어요?</p></div>
+<div class="card wide rise" style="--i:3"><p class="label">묻는 사람은 해결책을 말하지 않고 끝까지 들어요</p><p class="card-main">질문자는 답변을 받아 적고, 적은 포스트잇은 짝궁에게 선물!</p></div>
+</div>
+<aside>[인터뷰 시간 동안 띄워 두는 화면이에요. 6분씩 번갈아 합니다.]
+
+방법: “먼저 한 명이 묻는 사람, 한 명이 답하는 사람이에요. 묻는 사람은 짝궁의 포스트잇 중에 궁금한 것 하나를 골라요. 그리고 화면의 질문을 순서대로 물어봐요.”
+
+묻는 사람이 지킬 것
+- 질문 3개를 순서대로. 대답이 짧으면 “조금 더 말해 줄래요?”, “그때 어땠어요?”를 덧붙여요.
+- 해결책을 말하지 않아요. “이렇게 하면 되잖아요”는 금지예요. 오늘은 듣는 시간이에요.
+- 짝궁이 한 말을 새 포스트잇에 받아 적어요. 짝궁이 쓴 단어 그대로 적는 게 좋아요.
+
+답하는 사람이 지킬 것
+- 모르겠으면 “잘 모르겠어요”라고 말해도 돼요. 그 자체가 중요한 발견이에요.
+
+6분이 끝나면 묻는 사람은 받아 적은 포스트잇을 짝궁에게 ‘선물’로 건네요. “네가 한 말이야, 가져가.” 이 포스트잇이 다음 단계 문장을 쓸 때 힌트가 돼요.
+
+[진행자가 돌아다닐 때] 짝 옆에 서서 3분 정도 들어 보세요. 질문이 막힌 짝에게는 “제일 놀랐던 대답이 뭐였어요?”를 물어보게 해 주세요. 한 사람이 너무 많이 말하는 짝에게는 “이제 짝궁 차례예요” 하고 시간을 알려 줘요.
+
+[시간 알림] 3분: “반 지났어요.” 6분: “역할 바꿔요!” 12분: “인터뷰 끝, 포스트잇 선물 주고받아요!”</aside>
+</section>
+
+<!-- 17. sentence -->
+<section id="sentence" class="content" data-transition="fade">
+<p class="eyebrow">찾기 · 5분 · 문장 완성</p>
+<h2 class="title">내 문장 만들어 읽어 주기</h2>
+<div class="grid g3x2">
+<div class="card rise" style="--i:0"><p class="label">1 · 쓰기</p><p class="card-main">포스트잇 중 하나를 골라 문장 쓰기</p></div>
+<div class="card rise" style="--i:1"><p class="label">2 · 읽기</p><p class="card-main">짝궁에게 소리 내어 읽어 주기</p></div>
+<div class="card rise" style="--i:2"><p class="label">3 · 듣기</p><p class="card-main">짝궁의 반응을 듣고 고쳐 써보기</p></div>
+<div class="card wide rise" style="--i:3"><p class="label">예) 버스가 언제 올지 몰라 불편하니까, 내가 버스 도착 알림을 만든다</p><p class="card-main">(　　　　　)하니까, 내가 (　　　　　)을/를 만든다</p></div>
+</div>
+<aside>[문장 쓰기 시간 동안 띄워 두는 화면이에요.]
+
+“인터뷰에서 받은 포스트잇과 내가 쓴 포스트잇을 같이 보세요. 그중에서 ‘이거 한번 바꿔 보고 싶다’ 싶은 걸 하나 골라요. 그리고 아래 문장을 완성해 봐요.”
+
+1. 쓰기(2분): 새 포스트잇에 문장을 써요. 문제가 크면 작게 줄여요. ‘교통’이 아니라 ‘우리 동네 버스’처럼요. 만들 것이 아직 안 떠오르면 ‘(　)을/를 만든다’ 칸은 비워 둬도 돼요. AI와 함께 정해도 돼요.
+2. 읽기(1분): 짝궁에게 소리 내어 읽어 줘요. 종이를 건네지 말고, 입으로 읽는 게 포인트예요.
+3. 듣기(2분): 듣는 사람은 한마디 해 줘요. “그거 나도 그래요!” 또는 “누가 제일 불편해요?”처럼, 쉽게 답할 수 있는 말이면 충분해요. 들은 말을 반영해 문장을 고쳐 써요.
+
+완성한 문장 포스트잇은 노트북 옆에 붙여 둬요. 만들기 시간 내내 이 문장이 나침반이에요.
+
+[진행자가 돌아다닐 때] 문장을 못 쓰는 사람에게는 “짝궁 인터뷰에서 제일 기억에 남은 말이 뭐였어요?”를 물어봐 주세요. 끝난 짝은 쉬는 시간으로 보내도 좋아요.
+
+[다음] 찾기가 끝나면 쉬는 시간 10분이에요. 쉬는 시간 뒤 ‘만들기’ 간지로 넘어가요.</aside>
+</section>
+
+<!-- 18. partmake -->
+<section id="partmake" class="content part" data-transition="fade">
+<p class="ghost">03</p>
+<div class="track">
+<div class="seg"><p class="seg-label">01 배우기</p></div>
+<div class="seg"><p class="seg-label">02 찾기</p></div>
+<div class="seg-on"><p class="seg-label-on">03 만들기</p></div>
+</div>
+<div class="part-body">
+<p class="eyebrow">AI와 함께</p>
+<h2 class="big">아이디어를<br>결과물로 만들기</h2>
+<p class="part-by">80분 · 짝궁과 서로 도우며 만들어요</p>
+</div>
+<aside>[쉬는 시간 10분 뒤에 시작해요. 쉬는 시간에는 이 화면을 띄워 두고, 같은 짝궁끼리 다시 앉게 안내해요.]
+
+이제 마지막 세 번째, 만들기 시간이에요. 80분 동안 진행해요.
+
+찾기 시간에 채운 문장, ‘(　)하니까, 내가 (　)을 만든다’를 가지고 AI와 함께 결과물을 만들어요. 기획안, 발표자료, 웹사이트 중에 하나를 골라요.
+
+오늘은 혼자 끝까지 만드는 게 아니에요. 중간에 짝궁에게 보여 주고, 짝궁 말을 듣고 고치는 시간이 있어요. 그리고 저희 진행자들이 계속 돌아다니면서 같이 이야기하고 도울 거예요. 막히면 부담 없이 불러 주세요.
+
+[진행자 메모]
+- 만들기 중에는 진행자가 앉아 있지 않고 돌아다녀요. 한 자리에 오래 머물지 않고, 한 짝당 2~3분씩 이야기해요.
+- 대신 만들어 주지 않아요. 키보드를 뺏지 않고, 질문으로 도와요.
+- 다음 슬라이드에서 80분 전체 흐름을 보여 줘요.</aside>
+</section>
+
+<!-- 19. make -->
+<section id="make" class="content" data-transition="fade">
+<p class="eyebrow">만들기 · 80분</p>
+<h2 class="title">만들기, 이렇게 흘러가요</h2>
+<div class="cols cols5">
+<div class="col rise" style="--i:0"><p class="label">5분</p><p class="col-main">시작</p><p class="col-sub">문장을 읽어 주고 결과물 고르기</p></div>
+<div class="col rise" style="--i:1"><p class="label">30분</p><p class="col-main">첫 버전</p><p class="col-sub">AI와 대화하며 일단 만들기</p></div>
+<div class="col rise" style="--i:2"><p class="label">10분</p><p class="col-main">짝궁 피드백</p><p class="col-sub">서로 보여 주고 말해 주기</p></div>
+<div class="col rise" style="--i:3"><p class="label">25분</p><p class="col-main">고치기</p><p class="col-sub">받은 말로 더 좋게 만들기</p></div>
+<div class="col rise" style="--i:4"><p class="label">10분</p><p class="col-main">공유</p><p class="col-sub">돌아가면서 결과물 공유</p></div>
+</div>
+<p class="statement">진행자가 돌아다니며 같이 이야기하고 도와요</p>
+<aside>[만들기 시작 전에 한 번만 보여 주는 전체 지도예요.]
+
+“만들기는 80분이에요. 크게 다섯 단계로 나눴어요.
+
+1. 시작(5분): 짝궁에게 내 문장을 다시 읽어 주고, 무엇을 만들지 골라요.
+2. 첫 버전(30분): AI와 대화하면서 일단 한 번 만들어요. 완벽하지 않아도 돼요.
+3. 짝궁 피드백(10분): 서로 만든 걸 보여 주고, 말해 줘요.
+4. 고치기(25분): 받은 말을 가지고 더 좋게 고쳐요.
+5. 공유(10분): 돌아다니며 다른 사람들이 만든 걸 구경해요.
+
+이 사이사이에 진행자들이 돌아다니며 이야기를 걸 거예요. ‘지금 뭐 만들고 있어요?’ 하고 물으면 편하게 이야기해 주세요.”
+
+[진행자 메모] 시계를 화면이나 칠판에 크게 보이게 해 두면 좋아요. 각 단계가 끝나기 5분 전과 1분 전에 한 번씩 알려 주세요. 단계가 끝날 때마다 해당 슬라이드로 넘어가요. 시계 기준 시각은 시작 시각에 맞춰 적어 두세요: 시작 [__:__] / 첫 버전 끝 [__:__] / 피드백 끝 [__:__] / 고치기 끝 [__:__] / 종료 [__:__].</aside>
+</section>
+
+<!-- 20. makestart -->
+<section id="makestart" class="content" data-transition="fade">
+<p class="eyebrow">만들기 · 0–5분 · 시작</p>
+<h2 class="title">짝궁과 다시 만나기</h2>
+<div class="grid g3x2">
+<div class="card rise" style="--i:0"><p class="label">1분</p><p class="card-main">짝궁과 다시 만나 인사하기</p></div>
+<div class="card rise" style="--i:1"><p class="label">2분</p><p class="card-main">내 문장 한 번 더 읽어 주기</p></div>
+<div class="card rise" style="--i:2"><p class="label">2분</p><p class="card-main">무엇을 만들지 같이 고르기</p></div>
+<div class="card wide rise" style="--i:3"><p class="label">결과물은 셋 중 하나</p><p class="card-main">기획안 · 발표자료 · 웹사이트. 못 고르겠으면 AI에게 물어봐요.</p></div>
+</div>
+<aside>[쉬는 시간이 끝나고 처음 띄우는 화면이에요. 5분 동안 진행해요.]
+
+“자리에 앉아서 찾기 때 만난 짝궁과 다시 인사해요. 그리고 찾기 시간에 쓴 문장 포스트잇을 노트북 옆에 붙여 두세요.”
+
+1. 인사(1분): 같은 짝궁끼리 다시 앉아요. 짝궁이 안 보이면 진행자가 연결해 줘요.
+2. 문장 읽기(2분): 한 명씩 문장을 소리 내어 읽어요. 시간이 지났으니 다시 읽으면서 마음이 바뀌었으면 고쳐도 돼요.
+3. 결과물 고르기(2분): 기획안, 발표자료, 웹사이트 중에서 내가 만들 것을 골라요. 짝궁과 같은 걸 만들어도 되고, 달라도 돼요.
+
+결과물 고르는 기준
+- 기획안: 문제와 해결 방법을 글로 정리해요. 가장 부담이 적어요.
+- 발표자료: 내 문제를 다른 사람에게 보여 주는 짧은 슬라이드예요.
+- 웹사이트: 직접 눌러 볼 수 있는 화면이에요. 오늘 배운 바이브코딩을 가장 많이 써 볼 수 있어요.
+못 고르겠으면 AI에게 “내 문장은 이건데, 셋 중 뭐가 어울릴까?”라고 물어봐도 돼요.
+
+[진행자 메모] 결과물을 못 정한 짝에게는 “오늘 끝나고 누구한테 보여 주고 싶어요?”를 물어보세요. 5분이 지나면 다음 슬라이드로 넘어가요.</aside>
+</section>
+
+<!-- 21. makeai -->
+<section id="makeai" class="content" data-transition="fade">
+<p class="eyebrow">만들기 · 5–35분 · 첫 버전</p>
+<h2 class="title">AI와 대화하며 만들기</h2>
+<div class="grid g3x2">
+<div class="card"><p class="label">기획안</p><p class="card-main">문제와 해결 방법 정리</p></div>
+<div class="card"><p class="label">발표자료</p><p class="card-main">핵심만 짧게</p></div>
+<div class="card"><p class="label">웹사이트</p><p class="card-main">직접 눌러 볼 수 있게</p></div>
+<div class="card wide"><p class="label">AI에게 이렇게 말해 보세요</p><p class="card-main">“나는 [누구]야. [어떤 문제] 때문에 불편한 [누구]를 위해 [무엇]을 만들고 싶어. 먼저 나한테 질문부터 해 줘.”</p></div>
+</div>
+<aside>[첫 버전 만들기를 시작할 때 설명하는 화면이에요. 설명은 3분 안에 끝내고 다음 슬라이드로 넘어가요.]
+
+“지금부터 30분 동안 첫 버전을 만들어요. 완벽하지 않아도 돼요. 35분이 되면 짝궁에게 보여 줄 ‘첫 버전’이 있으면 충분해요.
+
+AI에게 처음 말을 걸 때는 화면의 문장을 그대로 써 보세요. 나는 누구인지, 어떤 문제 때문에 누가 불편한지, 무엇을 만들고 싶은지 말하고, 마지막에 ‘먼저 나한테 질문부터 해 줘’라고 덧붙이면 AI가 빈 곳을 같이 질문해 줘요.
+
+AI가 물어보면 포스트잇에 쓴 짝궁 인터뷰 내용이나 내 문장을 보고 대답하면 돼요. 한 번에 완성하려고 하지 마세요. 마음에 안 드는 부분을 ‘이건 이렇게 고쳐 줘’라고 여러 번 말하는 게 요령이에요.”
+
+[진행자 메모]
+- 설명이 끝나면 다음 슬라이드(막히면 이렇게)를 띄워 두고, 진행자는 돌아다니기 시작해요.
+- 5분쯤 지났을 때 AI에게 아직 말을 못 건 사람이 있는지 살펴봐요. 첫 문장을 못 쓰는 사람 옆에서 같이 첫 문장을 써 주면 대부분 풀려요.
+- 15분쯤 지났을 때 “지금 어디까지 했어요?”를 물어보고, 너무 완성도에 집착하는 사람에게는 “첫 버전이니까 일단 넘어가 봐요”라고 말해 줘요.</aside>
+</section>
+
+<!-- 22. makehelp -->
+<section id="makehelp" class="content" data-transition="fade">
+<p class="eyebrow">만들기 · 5–35분 · 작업 중</p>
+<h2 class="title">막히면 이 순서로</h2>
+<div class="cols cols3">
+<div class="col rise" style="--i:0"><p class="label">1</p><p class="col-main">AI에게<br>물어보기</p><p class="col-sub">“쉬운 말로 다시 설명해 줘”</p></div>
+<div class="col rise" style="--i:1"><p class="label">2</p><p class="col-main">짝궁에게<br>물어보기</p><p class="col-sub">같이 화면을 보면 길이 보여요</p></div>
+<div class="col rise" style="--i:2"><p class="label">3</p><p class="col-main">손 들기</p><p class="col-sub">돌아다니는 진행자가 갈게요</p></div>
+</div>
+<p class="statement">35분까지 ‘첫 버전’이면 충분해요</p>
+<div class="item" style="margin-top:auto;"><p class="label">기획이 막막하면 · 비기획자와 바이브코더를 위한 MVP 문서 도우미</p><p class="value">mvp-spec <span style="color:#5A606B;">· </span><a href="https://github.com/xeno-xeno/mvp-spec" style="color:#16181D;">github.com/xeno-xeno/mvp-spec</a></p></div>
+<aside>[첫 버전 시간 동안 띄워 두는 화면이에요. 진행자는 이 시간에 돌아다녀요.]
+
+[진행자가 돌아다닐 때] 한 짝 앞에서 2~3분 머물고, 한 바퀴 돌면 처음 자리로 다시 와요. 구석 자리나 조용한 짝을 먼저 들러요. 한 번도 말을 못 걸어 본 짝이 없게 체크해 두세요.
+
+말 걸기 첫 질문 (모든 짝에게 같은 질문으로 시작해도 돼요)
+- “지금 뭐 만들고 있어요?”
+- “AI가 뭐라고 대답했어요?”
+- “짝궁은 뭘 만들고 있어요? 한번 보여 줄래요?” → 짝 사이를 이어 주는 질문이에요.
+
+돕는 방법
+- 대신 해 주지 않아요. 키보드를 뺏거나 대신 입력하지 않아요. “이렇게 AI한테 말해 볼까요?” 하고 질문으로 힌트만 줘요.
+- 막힌 이유를 물어요. “뭘 하고 싶은데 안 돼요?” 에 대한 대답을 그대로 AI에게 말해 보게 해요.
+- 너무 크게 시작한 사람에게는 “제일 작은 버전은 뭘까요?”라고 물어요.
+- 기술적인 오류(화면이 안 나와요, 코드가 이상해요)는 AI에게 오류 메시지를 그대로 복사해서 붙여 넣게 해요.
+
+[시간 알림] 15분 지났을 때 “반 왔어요.” 25분 지났을 때 “10분 남았어요.” 30분 지났을 때 “5분 남았어요. 첫 버전은 완벽하지 않아도 돼요.”
+
+[기획이 막막한 짝에게] 무엇을 만들지 정리가 안 되는 짝에게는 화면 아래 mvp-spec을 소개해 주세요. 비기획자와 바이브코더가 MVP(가장 작은 첫 버전) 문서를 만들 수 있게 도와주는 도구예요. 링크: github.com/xeno-xeno/mvp-spec
+
+[다음] 35분이 되면 다음 슬라이드(짝궁 피드백)로 넘어가요.</aside>
+</section>
+
+<!-- 23. makefeed -->
+<section id="makefeed" class="content" data-transition="fade">
+<p class="eyebrow">만들기 · 35–45분 · 짝궁 피드백</p>
+<h2 class="title">짝궁에게 보여 주고 듣기</h2>
+<div class="cols cols3">
+<div class="col rise" style="--i:0"><p class="label">말해 주기 ①</p><p class="col-main">좋았던 점<br>하나</p><p class="col-sub">예) 이 부분이 이해가 잘 돼요</p></div>
+<div class="col rise" style="--i:1"><p class="label">말해 주기 ②</p><p class="col-main">궁금한 점<br>하나</p><p class="col-sub">예) 이건 누구를 위한 거예요?</p></div>
+<div class="col rise" style="--i:2"><p class="label">말해 주기 ③</p><p class="col-main">이런 건<br>어때요? 하나</p><p class="col-sub">예) 사진이 있으면 좋겠어요</p></div>
+</div>
+<p class="statement">5분씩 번갈아 · 받은 말은 포스트잇에 적어 두기</p>
+<aside>[짝궁 피드백 10분 동안 띄워 두는 화면이에요.]
+
+“이제 짝궁에게 내가 만든 걸 보여 줄 시간이에요. 5분씩 번갈아 해요.”
+
+방법
+1. 보여 주는 사람: 짝궁이 내 노트북 앞에 앉아요. 설명은 하지 않고, 짝궁이 30초 동안 먼저 말없이 직접 눌러 보고 읽어 보게 해요. 기획안이나 발표자료도 마찬가지예요.
+2. 보는 사람: 다 본 뒤에 세 가지를 말해 줘요. 좋았던 점 하나, 궁금한 점 하나, ‘이런 건 어때요?’ 하나. 꼭 세 개를 채워야 해요. 비판만 하거나 칭찬만 하지 않기 위해서예요.
+3. 보여 준 사람: 말을 끊거나 변명하지 않고 끝까지 들어요. 받은 말은 포스트잇 3장에 한 장씩 적어서 노트북 옆에 붙여 둬요.
+4. 5분이 지나면 역할을 바꿔요.
+
+왜 이렇게 하나요? 짝궁이 어떻게 받아들이는지 보면, 내가 몰랐던 점이 보여요. 이 과정이 다음 25분 고치기 시간의 재료가 돼요.
+
+[진행자가 돌아다닐 때] 서로 어색해하는 짝에게는 “좋았던 점부터 말해 볼까요?”라고 제안해 주세요. 피드백이 너무 날카로워 보이는 짝에게는 “짝궁이 고쳐야 한다고 느끼지 않게, ‘이런 건 어때요?’로 말해 볼래요?”라고 말해 줘요.
+
+[시간 알림] 5분: “역할 바꿔요!” 10분: “끝! 포스트잇 3장 확인하고 다음으로 가요.”</aside>
+</section>
+
+<!-- 24. makefix -->
+<section id="makefix" class="content" data-transition="fade">
+<p class="eyebrow">만들기 · 45–70분 · 고치기</p>
+<h2 class="title">받은 말로 더 좋게 고치기</h2>
+<div class="cols cols3">
+<div class="col rise" style="--i:0"><p class="label">먼저</p><p class="col-main">포스트잇 중<br>하나 고르기</p><p class="col-sub">전부 고치지 않아도 괜찮아요</p></div>
+<div class="col rise" style="--i:1"><p class="label">그다음</p><p class="col-main">AI에게<br>고쳐 달라고 하기</p><p class="col-sub">“이 부분을 이렇게 고쳐 줘”를 여러 번</p></div>
+<div class="col rise" style="--i:2"><p class="label">마지막 5분</p><p class="col-main">제목과<br>한 줄 소개 넣기</p><p class="col-sub">내 문장을 한 줄 소개로 써도 좋아요</p></div>
+</div>
+<p class="statement">막히면 ‘막히면 이 순서로’ 그대로예요</p>
+<aside>[고치기 25분 동안 띄워 두는 화면이에요. 진행자는 계속 돌아다녀요.]
+
+“짝궁에게 받은 포스트잇 3장 중에서 가장 고치고 싶은 것 하나를 골라요. 모두 반영하지 않아도 괜찮아요. 한 번에 하나씩, AI에게 ‘이 부분을 이렇게 고쳐 줘’라고 말해 보세요.
+
+마지막 5분은 공유 준비예요. 결과물에 제목을 붙이고, 내 문장(‘○○하니까, 내가 ○○을 만든다’)을 한 줄 소개로 넣어 주세요.”
+
+[진행자가 돌아다닐 때]
+- “피드백 중에 어떤 걸 고치기로 했어요?” 하고 먼저 물어봐요. 정하지 못한 짝에게는 “제일 쉽게 고칠 수 있는 건 뭐예요?”로 시작하게 해요.
+- 일찍 끝난 짝에게는 ‘이걸 처음 보는 사람이 바로 이해할 수 있을지’ 확인해 보라고 해요. 옆 짝에게 보여 줘도 좋아요.
+- 아직 첫 버전도 없는 짝에게는 지금 가장 작은 걸 하나만 만들자고 같이 정해 줘요. 기획안 한 장으로 줄이는 것도 방법이에요.
+
+[시간 알림] 12분: “반 왔어요.” 20분: “5분 뒤에 공유예요. 제목과 한 줄 소개를 넣어 주세요.” 20분에 함께: “결과물 링크나 화면 캡처를 [모으는 곳]에 올려 주세요.” 25분: “끝! 그대로 앉아 있어 주세요. 이제 앞 화면에 모아서 같이 봐요.”</aside>
+</section>
+
+<!-- 25. makeshare -->
+<section id="makeshare" class="content" data-transition="fade">
+<p class="eyebrow">만들기 · 70–80분 · 공유</p>
+<div class="cover-line">
+<div class="slot">
+<p class="swap swap-first" style="--n:0">○○</p>
+<p class="swap" style="--n:1">좋아</p>
+<p class="swap" style="--n:2">궁금</p>
+<p class="swap" style="--n:3">불편</p>
+<p class="swap" style="--n:4">심심</p>
+<p class="swap" style="--n:5">소중</p>
+<p class="swap" style="--n:6">필요</p>
+<p class="swap" style="--n:7">만만</p>
+<p class="swap" style="--n:8">답답</p>
+<p class="swap" style="--n:9">중요</p>
+</div>
+<p class="cover-rest">하니까,</p>
+</div>
+<h2 class="big">우리가 만들었어요</h2>
+<p class="statement" style="margin-top:auto;">마지막은 짝궁에게 ‘고마워’ 한마디!</p>
+<aside>[공유 10분 동안 띄워 두는 화면이에요. 표지처럼 ○○ 자리 단어가 계속 바뀌어요.]
+
+진행 방식: 모아서 한 번에 보여 주기
+- 고치기 시간 마지막에 모두의 결과물(링크나 화면 캡처)을 [모으는 곳: 예) 공유 문서·패들렛 링크]에 모아 둬요.
+- 진행자가 앞 화면에 모은 것을 띄우고, 하나씩 넘기며 함께 봐요.
+- 화면에 내 결과물이 나오면 만든 사람이 자리에서 한 문장으로 소개해요. “○○하니까, 내가 ○○을 만들었어요.”
+- 듣는 사람은 박수! 궁금한 게 있으면 질문은 하나만.
+
+“이제 마지막이에요. 오늘 우리가 만든 걸 한꺼번에 모아서 같이 볼게요. 내 결과물이 화면에 나오면, 그 자리에서 내 문장 하나만 말해 주면 돼요.”
+
+[진행자 메모]
+- 12명 기준 한 사람 40초 정도면 10분이 꽉 차요. [실제 인원에 맞춰 조정하세요.]
+- 다 못 만든 사람도 “여기까지 만들었어요”면 충분하다고 미리 말해 줘요.
+- 결과물을 받기 전에 앞 화면에 띄워도 되는지 동의를 구하고, 사진을 찍고 싶은 사람은 만든 사람에게 먼저 허락을 받으라고 안내해요.
+- 끝나면 짝궁에게 ‘고마워’ 한마디를 하고, 다음 슬라이드(오늘이 시작이에요)로 넘어가 마무리해요.</aside>
+</section>
+
+<!-- 26. next -->
+<section id="next" class="split" data-transition="fade">
+<img class="split-photo" src="assets/next.jpg" alt="노트북을 펴고 둘러앉아 웃으며 이야기하는 참가자들">
+<div class="split-side">
+<p class="eyebrow">함께해요</p>
+<h2 class="title">오늘이 시작이에요</h2>
+<div class="items split-foot">
+<div class="item"><p class="label">홈페이지</p><p class="value">codefor.kr</p></div>
+<div class="item"><p class="label">디스코드</p><p class="value">discord.gg/xNNvfhJUV5</p></div>
+<div class="item"><p class="label">11월 27일(금) 13:00 · 하자센터 999홀</p><p class="value">시빅테크 컨퍼런스</p></div>
+</div>
+</div>
+<aside>오늘 정말 수고 많으셨어요. 오늘 만든 건 끝이 아니라 시작이에요.
+
+더 해 보고 싶다면 코드포코리아 홈페이지 codefor.kr에서 소식을 보고, 디스코드에 들어와서 프로젝트를 이어 가세요. 디스코드에서는 멤버 누구나 프로젝트 채널을 열 수 있어요.
+
+그리고 다음 주 11월 27일 금요일 오후 1시, 이곳 하자센터 999홀에서 연말 컨퍼런스가 열려요. 오늘 만난 사람들과 거기서 다시 만나면 좋겠어요. 고맙습니다!</aside>
+</section>
+
+</main>
+</div>
+
+<div id="timer">0:00:00</div>
+<div id="notes"></div>
+<div id="hud">
+<button id="btn-prev" title="이전 (←)">←</button>
+<span id="counter">1 / 26</span>
+<button id="btn-next" title="다음 (→)">→</button>
+<span class="keys">N 노트 · P 발표자 창 · F 전체 화면</span>
+</div>
+
+<script src="../../../slides/viewer.js"></script>
+</body>
+</html>
