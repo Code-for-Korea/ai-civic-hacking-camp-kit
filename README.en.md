@@ -6,6 +6,8 @@ A facilitation kit for a **3-hour civic hacking workshop for teens and young adu
 
 The materials are in Korean. Translations are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+Ready-to-print PDFs (slides, cards, run-sheet poster) are attached to each [release](https://github.com/Code-for-Korea/ai-civic-hacking-camp-kit/releases).
+
 ## The 3 hours
 
 | Time | Step | What happens |

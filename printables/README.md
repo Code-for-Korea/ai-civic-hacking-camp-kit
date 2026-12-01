@@ -1,6 +1,6 @@
 # 인쇄물
 
-브라우저로 열어서 인쇄(Ctrl/Cmd+P)하면 A4로 나와요. 여백은 “없음”, “배경 그래픽”은 켜 주세요.
+바로 인쇄할 PDF는 [Releases](https://github.com/Code-for-Korea/ai-civic-hacking-camp-kit/releases)에 있어요. HTML을 브라우저로 열어서 인쇄(Ctrl/Cmd+P)해도 A4로 나와요. 이때 여백은 “없음”, “배경 그래픽”은 켜 주세요.
 
 | 파일 | 한 장에 | 몇 장 | 언제 쓰나 |
 |---|---|---|---|

@@ -44,6 +44,7 @@
 
 ## PDF로 만들기
 
+- **만들어 둔 PDF:** 범용판 그대로의 PDF는 [Releases](https://github.com/Code-for-Korea/ai-civic-hacking-camp-kit/releases/latest/download/slides.pdf)에서 받을 수 있어요. `[ ]` 자리를 채운 우리 행사용 PDF는 아래 방법으로 만드세요.
 - **간단히:** 브라우저에서 인쇄(Ctrl/Cmd+P) → PDF로 저장. 모든 슬라이드가 한 장씩 나와요. 여백은 “없음”, “배경 그래픽”은 켜 주세요.
 - **한꺼번에:** 저장소 맨 위에서 `npm install && npm run build` → `dist/slides.pdf`
 

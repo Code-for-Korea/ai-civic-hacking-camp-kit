@@ -37,10 +37,23 @@
 1. **[진행표](facilitator/run-sheet.md)** 를 먼저 읽어요. 3시간이 어떻게 흘러가는지 5분이면 파악할 수 있어요.
 2. **[준비 체크리스트](prepare/checklist.md)** 로 장소, 노트북, AI 계정, 보호자 동의를 챙겨요.
 3. **[슬라이드](slides/)** 의 `index.html`을 브라우저로 열어 `[ ]` 표시된 자리(날짜, 장소, 단체 소개)를 우리 행사에 맞게 바꿔요.
-4. **[인쇄물](printables/)** 을 인쇄해요. 문장 카드, 인터뷰 카드, 피드백 카드, AI 첫 대화 카드, 진행표 포스터가 있어요.
+4. **[인쇄물](printables/)** 을 인쇄해요. 문장 카드, 인터뷰 카드, 피드백 카드, AI 첫 대화 카드, 진행표 포스터가 있어요. 바로 인쇄할 PDF는 [아래](#pdf-내려받기)에 있어요.
 5. 끝나고 나면 **[회차 기록](runs/)** 을 남겨 주세요. 다음에 여는 사람에게 가장 큰 도움이 돼요.
 
-> 인쇄용 PDF 묶음은 저장소의 **Releases**에 올려 둘 예정이에요. 직접 만들려면 [scripts/build-pdf.mjs](scripts/build-pdf.mjs)를 쓰세요.
+## PDF 내려받기
+
+GitHub에 익숙하지 않아도 바로 인쇄해 쓸 수 있게 PDF를 [Releases](https://github.com/Code-for-Korea/ai-civic-hacking-camp-kit/releases)에 올려 두었어요. 아래 링크는 항상 최신 버전을 내려받아요.
+
+| 파일 | 무엇 |
+|---|---|
+| [slides.pdf](https://github.com/Code-for-Korea/ai-civic-hacking-camp-kit/releases/latest/download/slides.pdf) | 발표 슬라이드 21장 (범용판, `[ ]` 자리 포함) |
+| [run-sheet-poster.pdf](https://github.com/Code-for-Korea/ai-civic-hacking-camp-kit/releases/latest/download/run-sheet-poster.pdf) | 3시간 진행표 포스터 (A4 가로) |
+| [sentence-card.pdf](https://github.com/Code-for-Korea/ai-civic-hacking-camp-kit/releases/latest/download/sentence-card.pdf) | 문장 카드 (A4에 4장) |
+| [interview-card.pdf](https://github.com/Code-for-Korea/ai-civic-hacking-camp-kit/releases/latest/download/interview-card.pdf) | 인터뷰 카드 (A4에 2장) |
+| [feedback-card.pdf](https://github.com/Code-for-Korea/ai-civic-hacking-camp-kit/releases/latest/download/feedback-card.pdf) | 피드백 카드 (A4에 2장) |
+| [prompt-card.pdf](https://github.com/Code-for-Korea/ai-civic-hacking-camp-kit/releases/latest/download/prompt-card.pdf) | AI 첫 대화 카드 (A4에 4장) |
+
+슬라이드에 우리 행사 정보를 넣거나 인쇄물 문구를 바꾸려면 HTML 원본(`slides/`, `printables/`)을 고친 뒤 `npm run build`로 PDF를 다시 만드세요. ([scripts/build-pdf.mjs](scripts/build-pdf.mjs))
 
 ## 폴더 안내
 
